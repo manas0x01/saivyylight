@@ -3,332 +3,181 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog | Saivyy Technologies</title>
+    <title>Blog - Saivyy Technologies | AI Insights & Research</title>
     <meta name="description" content="Stay updated with the latest insights, trends, and innovations in AI technology from our expert team.">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="../saivyyweb.png">
-    <link rel="apple-touch-icon" href="../saivyyweb.png">
-    <meta name="theme-color" content="#1e40af">
-    
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Font Awesome -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- GSAP Animation Library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    
-    
-    <!-- Tailwind Config -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        'inter': ['Inter', 'sans-serif'],
-                        'playfair': ['Playfair Display', 'serif']
-                    },
-                }
-            }
-        }
-    </script>
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
     <style>
-        /* Performance optimizations */
-        * {
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-        
-        html {
-            scroll-behavior: smooth;
-        }
-        
-        section {
-            contain: layout style paint;
-        }
-        
-        .gpu-accelerate {
-            will-change: transform;
-            transform: translateZ(0);
-            backface-visibility: hidden;
-        }
-        
-        /* Disable animations on reduced motion preference */
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-        
-        .gradient-text {
-            background: linear-gradient(135deg, #1e40af, #3b82f6, #06b6d4);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .glass {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-        
-        .hero-pattern {
-            background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0);
-            background-size: 50px 50px;
-        }
-        
-        .blog-card {
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            will-change: transform;
-        }
-        
-        .blog-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-        }
-        
-        .featured-article {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            position: relative;
-            overflow: hidden;
-        }
-        
+        * { font-family: 'DM Sans', sans-serif; }
+        h1, h2, h3, h4, h5 { font-family: 'Space Grotesk', sans-serif; }
+        html { scroll-behavior: smooth; }
+        .blog-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .blog-card:hover { transform: translateY(-4px); box-shadow: 0 10px 40px rgba(236,72,153,0.10); }
     </style>
 </head>
-<body class="font-inter text-gray-800 overflow-x-hidden">
-    <!-- Header -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-200/50 shadow-sm">
-        <div class="container mx-auto px-6 py-4">
-            <div class="flex items-center justify-between">
-                <!-- Logo -->
-                <div class="flex items-center space-x-3">
-                    <a href="../index.html" class="flex items-center space-x-3 group">
-                        <div class="relative">
-                            <img src="../saivvyMain.jpeg" alt="Saivyy Technologies" class="h-10 w-10 rounded-full shadow-md">
-                        </div>
-                        <div>
-                            <span class="text-xl font-bold gradient-text font-playfair">Saivyy Technologies</span>
-                            <div class="text-xs text-blue-600 font-medium">AI Solutions</div>
-                        </div>
+<body class="bg-white text-gray-800 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="../index.html" class="flex items-center space-x-3 group">
+                    <div class="relative">
+                        <img src="../saivvyMain.jpeg" alt="Saivyy Technologies Logo" class="w-10 h-10 border-2 border-pink-100 shadow-sm">
+                    </div>
+                    <span class="text-xl font-bold text-gray-900 tracking-tight" style="font-family: 'Space Grotesk', sans-serif;">
+                        Saivyy<span class="text-rose-600">Tech</span>
+                    </span>
+                </a>
+                <div class="hidden md:flex items-center space-x-1">
+                    <a href="../index.html" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-rose-600 transition-colors duration-200">Home</a>
+                    <a href="about.html" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-rose-600 transition-colors duration-200">About</a>
+                    <a href="solutions.html" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-rose-600 transition-colors duration-200">Solutions</a>
+                    <a href="products.html" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-rose-600 transition-colors duration-200">Products</a>
+                    <a href="portfolio.html" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-rose-600 transition-colors duration-200">Portfolio</a>
+                    <a href="blog.html" class="px-4 py-2 text-sm font-medium text-rose-600 border-b-2 border-rose-600 transition-colors duration-200">Blog</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-3">
+                    <a href="../index.html#contact" class="px-5 py-2 bg-rose-600 text-white text-sm font-medium shadow-sm hover:bg-rose-700 transition-all duration-200">
+                        Contact Us
                     </a>
                 </div>
-
-                <!-- Navigation -->
-                <nav class="hidden lg:flex items-center space-x-8">
-                    <a href="../index.html" class="text-gray-700 hover:text-blue-600 font-medium px-3 py-2 rounded-lg hover:bg-blue-50">Home</a>
-                    <a href="about.html" class="text-gray-700 hover:text-blue-600 font-medium px-3 py-2 rounded-lg hover:bg-blue-50">About</a>
-                    <a href="solutions.html" class="text-gray-700 hover:text-blue-600 font-medium px-3 py-2 rounded-lg hover:bg-blue-50">Solutions</a>
-                    <a href="products.html" class="text-gray-700 hover:text-blue-600 font-medium px-3 py-2 rounded-lg hover:bg-blue-50">Products</a>
-                    <a href="portfolio.html" class="text-gray-700 hover:text-blue-600 font-medium px-3 py-2 rounded-lg hover:bg-blue-50">Portfolio</a>
-                    <a href="blog.html" class="text-blue-600 font-medium px-3 py-2 rounded-lg bg-blue-50">Blog</a>
-                    <a href="../index.html#contact" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 shadow-lg">Contact</a>
-                </nav>
-
-                <!-- Modern Mobile Menu Button -->
-                <button class="lg:hidden relative z-[105] w-12 h-12 rounded-xl bg-white bg-opacity-90 backdrop-blur-sm shadow-lg border border-gray-200 hover:bg-opacity-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 transition-all duration-300" id="modernMobileMenuBtn" aria-label="Toggle mobile menu">
-                    <div class="absolute inset-0 flex flex-col items-center justify-center space-y-1.5">
-                        <div class="w-5 h-0.5 bg-gray-700 transition-all duration-300 ease-out hamburger-line"></div>
-                        <div class="w-5 h-0.5 bg-gray-700 transition-all duration-300 ease-out hamburger-line"></div>
-                        <div class="w-5 h-0.5 bg-gray-700 transition-all duration-300 ease-out hamburger-line"></div>
-                    </div>
+                <button id="modernMobileMenuBtn" class="md:hidden relative w-10 h-10 flex flex-col items-center justify-center space-y-1.5 focus:outline-none" aria-label="Toggle Menu">
+                    <span class="hamburger-line block w-6 h-0.5 bg-gray-700 transition-all duration-300"></span>
+                    <span class="hamburger-line block w-6 h-0.5 bg-gray-700 transition-all duration-300"></span>
+                    <span class="hamburger-line block w-6 h-0.5 bg-gray-700 transition-all duration-300"></span>
                 </button>
             </div>
         </div>
-        
-        <!-- Modern Mobile Menu Sidebar -->
-        <div class="lg:hidden fixed inset-0 z-[100] pointer-events-none transition-all duration-500 ease-out" id="modernMobileMenu">
-            <!-- Backdrop -->
-            <div class="absolute inset-0 bg-black/0 backdrop-blur-0 transition-all duration-500 ease-out pointer-events-none" id="modernBackdrop"></div>
-            
-            <!-- Sidebar Panel -->
-            <div class="absolute right-0 top-0 h-full w-80 max-w-[85vw] transform translate-x-full transition-all duration-500 ease-out bg-white shadow-2xl border-l border-gray-200" id="modernSidebar">
-                <!-- Solid Background -->
-                <div class="absolute inset-0 bg-white"></div>
-                
-                <!-- Content -->
-                <div class="relative h-full flex flex-col">
-                    <!-- Header -->
-                    <div class="flex items-center justify-between p-6 border-b border-gray-200 bg-gradient-to-r from-blue-600 to-purple-600">
-                        <div class="flex items-center space-x-3">
-                            <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm">
-                                <img src="../saivvyMain.jpeg" alt="Saivyy" class="w-6 h-6 rounded-full object-cover">
-                            </div>
-                            <div>
-                                <h3 class="font-bold text-white">Saivyy Technologies</h3>
-                                <p class="text-xs text-blue-100">AI Solutions</p>
-                            </div>
-                        </div>
-                        <button class="w-10 h-10 rounded-xl bg-white bg-opacity-20 hover:bg-opacity-30 transition-colors duration-200 flex items-center justify-center group backdrop-blur-sm" id="modernCloseBtn">
-                            <i class="fas fa-times text-white group-hover:text-gray-100 transition-colors duration-200"></i>
-                        </button>
+    </nav>
+
+    <!-- Mobile Menu Sidebar -->
+    <div id="modernMobileMenu" class="fixed inset-0 z-[60] pointer-events-none">
+        <div id="modernBackdrop" class="absolute inset-0 transition-all duration-500"></div>
+        <div id="modernSidebar" class="absolute right-0 top-0 h-full w-72 bg-white shadow-2xl transform translate-x-full transition-transform duration-500 ease-in-out pointer-events-auto">
+            <div class="p-6 bg-rose-600">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <img src="../saivvyMain.jpeg" alt="Logo" class="w-10 h-10 border-2 border-white/30 shadow">
+                        <span class="text-lg font-bold text-white" style="font-family: 'Space Grotesk', sans-serif;">SaivyyTech</span>
                     </div>
-                    
-                    <!-- Navigation -->
-                    <nav class="flex-1 p-6 space-y-3 bg-gray-50">
-                        <a href="../index.html" class="flex items-center space-x-4 px-4 py-3 rounded-xl text-gray-700 hover:bg-white hover:text-blue-600 transition-all duration-200 group shadow-sm">
-                            <i class="fas fa-home w-4 text-center text-gray-500 group-hover:text-blue-600 transition-colors duration-200"></i>
-                            <span>Home</span>
-                            <i class="fas fa-chevron-right ml-auto text-xs opacity-0 group-hover:opacity-100 transition-all duration-200"></i>
-                        </a>
-                        <a href="about.html" class="flex items-center space-x-4 px-4 py-3 rounded-xl text-gray-700 hover:bg-white hover:text-blue-600 transition-all duration-200 group shadow-sm">
-                            <i class="fas fa-users w-4 text-center text-gray-500 group-hover:text-blue-600 transition-colors duration-200"></i>
-                            <span>About</span>
-                            <i class="fas fa-chevron-right ml-auto text-xs opacity-0 group-hover:opacity-100 transition-all duration-200"></i>
-                        </a>
-                        <a href="solutions.html" class="flex items-center space-x-4 px-4 py-3 rounded-xl text-gray-700 hover:bg-white hover:text-blue-600 transition-all duration-200 group shadow-sm">
-                            <i class="fas fa-cog w-4 text-center text-gray-500 group-hover:text-blue-600 transition-colors duration-200"></i>
-                            <span>Solutions</span>
-                            <i class="fas fa-chevron-right ml-auto text-xs opacity-0 group-hover:opacity-100 transition-all duration-200"></i>
-                        </a>
-                        <a href="products.html" class="flex items-center space-x-4 px-4 py-3 rounded-xl text-gray-700 hover:bg-white hover:text-blue-600 transition-all duration-200 group shadow-sm">
-                            <i class="fas fa-cube w-4 text-center text-gray-500 group-hover:text-blue-600 transition-colors duration-200"></i>
-                            <span>Products</span>
-                            <i class="fas fa-chevron-right ml-auto text-xs opacity-0 group-hover:opacity-100 transition-all duration-200"></i>
-                        </a>
-                        <a href="portfolio.html" class="flex items-center space-x-4 px-4 py-3 rounded-xl text-gray-700 hover:bg-white hover:text-blue-600 transition-all duration-200 group shadow-sm">
-                            <i class="fas fa-briefcase w-4 text-center text-gray-500 group-hover:text-blue-600 transition-colors duration-200"></i>
-                            <span>Portfolio</span>
-                            <i class="fas fa-chevron-right ml-auto text-xs opacity-0 group-hover:opacity-100 transition-all duration-200"></i>
-                        </a>
-                        <a href="blog.html" class="flex items-center space-x-4 px-4 py-3 rounded-xl bg-blue-600 text-white font-semibold shadow-md">
-                            <i class="fas fa-blog w-4 text-center"></i>
-                            <span>Blog</span>
-                            <i class="fas fa-chevron-right ml-auto text-xs"></i>
-                        </a>
-                        
-                        <!-- Divider -->
-                        <div class="my-4 border-t border-gray-300"></div>
-                        
-                        <!-- CTA Button -->
-                        <a href="../index.html#contact" class="flex items-center justify-center space-x-3 px-4 py-4 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 text-white font-semibold shadow-lg hover:shadow-xl hover:from-orange-600 hover:to-red-600 transition-all duration-300 transform hover:scale-105">
-                            <i class="fas fa-paper-plane"></i>
-                            <span>Get in Touch</span>
-                        </a>
-                    </nav>
-                    
-                    <!-- Footer -->
-                    <div class="p-6 border-t border-gray-300 bg-gray-100">
-                        <div class="text-center text-xs text-gray-600 mb-3 font-medium">Follow Us</div>
-                        <div class="flex justify-center space-x-4">
-                            <a href="https://www.instagram.com/saivyy_technologies/?utm_source=ig_web_button_share_sheet" class="w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 transition-colors duration-200 flex items-center justify-center shadow-md">
-                                <i class="fab fa-instagram text-white"></i>
-                            </a>
-                            <a href="https://www.linkedin.com/company/saivyy-technologies/" class="w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-700 transition-colors duration-200 flex items-center justify-center shadow-md">
-                                <i class="fab fa-linkedin-in text-white"></i>
-                            </a>
-                        </div>
-                    </div>
+                    <button id="modernCloseBtn" class="w-8 h-8 flex items-center justify-center text-white hover:bg-white/20 transition-colors" aria-label="Close Menu">
+                        <i class="fas fa-times text-lg"></i>
+                    </button>
                 </div>
             </div>
+            <nav class="p-4 space-y-1">
+                <a href="../index.html" class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-rose-50 hover:text-rose-600 transition-all duration-200">
+                    <i class="fas fa-home w-5 text-center text-gray-400"></i><span class="font-medium">Home</span>
+                </a>
+                <a href="about.html" class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-rose-50 hover:text-rose-600 transition-all duration-200">
+                    <i class="fas fa-info-circle w-5 text-center text-gray-400"></i><span class="font-medium">About</span>
+                </a>
+                <a href="solutions.html" class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-rose-50 hover:text-rose-600 transition-all duration-200">
+                    <i class="fas fa-cogs w-5 text-center text-gray-400"></i><span class="font-medium">Solutions</span>
+                </a>
+                <a href="products.html" class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-rose-50 hover:text-rose-600 transition-all duration-200">
+                    <i class="fas fa-cube w-5 text-center text-gray-400"></i><span class="font-medium">Products</span>
+                </a>
+                <a href="portfolio.html" class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-rose-50 hover:text-rose-600 transition-all duration-200">
+                    <i class="fas fa-briefcase w-5 text-center text-gray-400"></i><span class="font-medium">Portfolio</span>
+                </a>
+                <a href="blog.html" class="flex items-center space-x-3 px-4 py-3 bg-rose-50 text-rose-600 border-l-4 border-rose-600">
+                    <i class="fas fa-blog w-5 text-center"></i><span class="font-medium">Blog</span>
+                </a>
+                <div class="pt-4 mt-4 border-t border-gray-200">
+                    <a href="../index.html#contact" class="flex items-center justify-center px-4 py-3 bg-rose-600 text-white font-medium hover:bg-rose-700 transition-all duration-200">
+                        <i class="fas fa-envelope mr-2"></i>Contact Us
+                    </a>
+                </div>
+            </nav>
         </div>
-    </header>
+    </div>
 
     <!-- Hero Section -->
-    <section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-gray-900 via-blue-900 to-indigo-900">
-        <div class="absolute inset-0 hero-pattern opacity-10"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/40"></div>
-        
-        <!-- Floating Elements -->
-        <div class="absolute inset-0 overflow-hidden">
-            <div class="absolute top-20 left-10 w-32 h-32 border border-cyan-500/30 rotate-45"></div>
-            <div class="absolute top-40 right-20 w-24 h-24 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-full"></div>
-            <div class="absolute bottom-32 left-20 w-40 h-40 border-2 border-purple-500/20 rounded-full"></div>
-            <div class="absolute top-1/3 right-1/3 w-20 h-20 bg-gradient-to-r from-purple-400/10 to-pink-400/10 rounded-full"></div>
-            <div class="absolute bottom-1/4 right-10 w-16 h-16 border border-cyan-400/20 rotate-45"></div>
+    <section class="relative pt-28 pb-20 overflow-hidden" style="background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #fff1f2 100%);">
+        <div class="absolute inset-0 opacity-30">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-pink-200 rounded-full mix-blend-multiply filter blur-xl animate-pulse"></div>
+            <div class="absolute top-40 right-10 w-72 h-72 bg-rose-200 rounded-full mix-blend-multiply filter blur-xl animate-pulse" style="animation-delay: 2s;"></div>
+            <div class="absolute bottom-10 left-1/3 w-72 h-72 bg-pink-100 rounded-full mix-blend-multiply filter blur-xl animate-pulse" style="animation-delay: 4s;"></div>
         </div>
-        
-        <div class="relative z-10 w-full max-w-5xl mx-auto px-6 text-center">
-            <div class="inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/30 backdrop-blur-sm mb-8">
-                <div class="w-2 h-2 bg-green-400 rounded-full mr-3"></div>
-                <span class="text-cyan-300 text-sm font-medium">Weekly AI Insights & Research</span>
-            </div>
-            
-            <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-6">
-                <span class="text-white">AI & Tech</span><br>
-                <span class="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">Intelligence Hub</span>
-            </h1>
-            
-            <p class="text-xl text-gray-300 leading-relaxed max-w-3xl mx-auto mb-8">
-                Expert analysis on AI Agents, Multimodal AI, Big Data, Generative AI, and the latest breakthroughs shaping enterprise technology in 2026 and beyond.
-            </p>
-            
-            <!-- Topic Tags -->
-            <div class="flex flex-wrap justify-center gap-3 mb-10">
-                <span class="px-3 py-1 bg-white/10 border border-white/20 rounded-full text-sm text-gray-300"><i class="fas fa-robot mr-1 text-cyan-400"></i>AI Agents</span>
-                <span class="px-3 py-1 bg-white/10 border border-white/20 rounded-full text-sm text-gray-300"><i class="fas fa-wand-magic-sparkles mr-1 text-purple-400"></i>Generative AI</span>
-                <span class="px-3 py-1 bg-white/10 border border-white/20 rounded-full text-sm text-gray-300"><i class="fas fa-database mr-1 text-blue-400"></i>Big Data</span>
-                <span class="px-3 py-1 bg-white/10 border border-white/20 rounded-full text-sm text-gray-300"><i class="fas fa-eye mr-1 text-pink-400"></i>Multimodal AI</span>
-                <span class="px-3 py-1 bg-white/10 border border-white/20 rounded-full text-sm text-gray-300"><i class="fas fa-microchip mr-1 text-green-400"></i>Edge AI</span>
-            </div>
-            
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <button onclick="document.getElementById('articles-section').scrollIntoView({behavior: 'smooth'})" class="px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-cyan-500/25 transition-all duration-300">
-                    <i class="fas fa-newspaper mr-2"></i>Latest Articles
-                </button>
-                <button onclick="document.getElementById('newsletter').scrollIntoView({behavior: 'smooth'})" class="px-8 py-4 border border-gray-600 text-gray-300 font-semibold rounded-lg hover:border-gray-400 hover:text-white transition-all duration-300 hover:bg-white/10">
-                    <i class="fas fa-envelope mr-2"></i>Subscribe
-                </button>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-flex items-center px-4 py-2 bg-white border border-pink-200 shadow-sm text-sm font-medium text-rose-600 mb-6" data-aos="fade-down">
+                    <i class="fas fa-newspaper mr-2"></i>Weekly AI Insights & Research
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight" data-aos="fade-up">
+                    AI & Tech <span class="text-rose-600">Intelligence Hub</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed" data-aos="fade-up" data-aos-delay="100">
+                    Expert analysis on AI Agents, Multimodal AI, Big Data, Generative AI, and the latest breakthroughs shaping enterprise technology in 2026 and beyond.
+                </p>
+                <div class="flex flex-wrap justify-center gap-3 mb-10" data-aos="fade-up" data-aos-delay="150">
+                    <span class="px-3 py-1 bg-white border border-gray-200 shadow-sm text-sm text-gray-700"><i class="fas fa-robot mr-1 text-rose-500"></i>AI Agents</span>
+                    <span class="px-3 py-1 bg-white border border-gray-200 shadow-sm text-sm text-gray-700"><i class="fas fa-wand-magic-sparkles mr-1 text-pink-500"></i>Generative AI</span>
+                    <span class="px-3 py-1 bg-white border border-gray-200 shadow-sm text-sm text-gray-700"><i class="fas fa-database mr-1 text-rose-500"></i>Big Data</span>
+                    <span class="px-3 py-1 bg-white border border-gray-200 shadow-sm text-sm text-gray-700"><i class="fas fa-eye mr-1 text-pink-500"></i>Multimodal AI</span>
+                    <span class="px-3 py-1 bg-white border border-gray-200 shadow-sm text-sm text-gray-700"><i class="fas fa-microchip mr-1 text-rose-500"></i>Edge AI</span>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="200">
+                    <button onclick="document.getElementById('articles-section').scrollIntoView({behavior:'smooth'})" class="px-8 py-3.5 bg-rose-600 text-white font-semibold shadow-lg hover:bg-rose-700 hover:shadow-xl transition-all duration-300">
+                        <i class="fas fa-newspaper mr-2"></i>Latest Articles
+                    </button>
+                    <button onclick="document.getElementById('newsletter').scrollIntoView({behavior:'smooth'})" class="px-8 py-3.5 bg-white text-gray-700 font-semibold border border-gray-300 shadow-sm hover:border-rose-300 hover:text-rose-600 transition-all duration-300">
+                        <i class="fas fa-envelope mr-2"></i>Subscribe
+                    </button>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Featured Article -->
     <section class="py-20 bg-white">
-        <div class="container mx-auto px-6">
-            <div class="max-w-5xl mx-auto">
-                <div class="text-center mb-12">
-                    <span class="px-4 py-2 bg-gradient-to-r from-blue-100 to-purple-100 text-blue-600 rounded-full text-sm font-medium"><i class="fas fa-star mr-2"></i>Featured Article</span>
-                </div>
-                
-                <div class="bg-gradient-to-br from-blue-50 to-indigo-100 rounded-2xl p-8 lg:p-12">
-                    <div class="grid lg:grid-cols-2 gap-8 items-center">
-                        <div>
-                            <div class="flex items-center mb-4">
-                                <div class="w-12 h-12 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center mr-4">
-                                    <i class="fas fa-robot text-white"></i>
-                                </div>
-                                <div>
-                                    <div class="text-sm text-purple-600 font-medium">AI Agents Revolution</div>
-                                    <div class="text-sm text-gray-500">March 1, 2026</div>
-                                </div>
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="inline-flex items-center px-4 py-2 bg-rose-50 border border-pink-200 text-rose-600 text-sm font-medium">
+                    <i class="fas fa-star mr-2"></i>Featured Article
+                </span>
+            </div>
+            <div class="bg-gradient-to-br from-rose-50 to-pink-50 border border-pink-100 p-8 lg:p-12" data-aos="fade-up">
+                <div class="grid lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-rose-500 to-pink-600 flex items-center justify-center mr-4">
+                                <i class="fas fa-robot text-white"></i>
                             </div>
-                            <h2 class="text-3xl font-bold text-gray-900 mb-4">The Rise of AI Agents: From Assistants to Autonomous Systems</h2>
-                            <p class="text-gray-700 mb-6">
-                                2026 marks the inflection point for AI agents — autonomous systems that can reason, plan, and execute complex multi-step tasks. From coding assistants to enterprise workflow automation, discover how AI agents are reshaping how we work and build software.
-                            </p>
-                            <div class="flex flex-wrap gap-2 mb-6">
-                                <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">AI Agents</span>
-                                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">Agentic AI</span>
-                                <span class="px-3 py-1 bg-pink-100 text-pink-700 rounded-full text-sm">Automation</span>
-                            </div>
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center text-sm text-gray-500">
-                                    <i class="fas fa-clock mr-2"></i>12 min read
-                                </div>
-                                <button onclick="showBlogModal('featured-ai-agents')" class="px-6 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg font-semibold hover:shadow-lg transition-all duration-300">
-                                    Read Article <i class="fas fa-arrow-right ml-2"></i>
-                                </button>
+                            <div>
+                                <div class="text-sm text-rose-600 font-medium">AI Agents Revolution</div>
+                                <div class="text-sm text-gray-500">March 1, 2026</div>
                             </div>
                         </div>
-                        <div class="relative">
-                            <div class="w-full h-72 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center relative overflow-hidden">
-                                <div class="absolute inset-0 bg-gradient-to-br from-purple-600/50 to-pink-600/50"></div>
-                                <div class="relative z-10 text-center">
-                                    <i class="fas fa-robot text-white text-6xl mb-4"></i>
-                                    <div class="text-white/80 text-sm">Autonomous AI Systems</div>
-                                </div>
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4">The Rise of AI Agents: From Assistants to Autonomous Systems</h2>
+                        <p class="text-gray-700 mb-6">
+                            2026 marks the inflection point for AI agents &mdash; autonomous systems that can reason, plan, and execute complex multi-step tasks. From coding assistants to enterprise workflow automation, discover how AI agents are reshaping how we work and build software.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-rose-100 text-rose-700 text-sm">AI Agents</span>
+                            <span class="px-3 py-1 bg-pink-100 text-pink-700 text-sm">Agentic AI</span>
+                            <span class="px-3 py-1 bg-rose-100 text-rose-700 text-sm">Automation</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-clock mr-2"></i>12 min read
+                            </div>
+                            <button onclick="showBlogModal('featured-ai-agents')" class="px-6 py-2 bg-rose-600 text-white font-semibold hover:bg-rose-700 transition-all duration-300">
+                                Read Article <i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="w-full h-72 bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center relative overflow-hidden">
+                            <div class="relative z-10 text-center">
+                                <i class="fas fa-robot text-white text-6xl mb-4"></i>
+                                <div class="text-white/80 text-sm">Autonomous AI Systems</div>
                             </div>
                         </div>
                     </div>
@@ -339,44 +188,41 @@
 
     <!-- Blog Articles Grid -->
     <section id="articles-section" class="py-20 bg-gray-50">
-        <div class="container mx-auto px-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <div class="inline-flex items-center px-4 py-2 rounded-full bg-blue-50 border border-blue-200 mb-6">
-                    <div class="w-2 h-2 bg-blue-500 rounded-full mr-3"></div>
-                    <span class="text-blue-600 text-sm font-medium">Latest Insights</span>
-                </div>
-                <h2 class="text-4xl font-bold text-gray-900 mb-6">Latest Articles</h2>
-                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                <span class="inline-flex items-center px-4 py-2 bg-white border border-pink-200 text-rose-600 text-sm font-medium mb-4" data-aos="fade-down">
+                    <i class="fas fa-lightbulb mr-2"></i>Latest Insights
+                </span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4" data-aos="fade-up">Latest Articles</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">
                     Deep dives into AI Agents, Multimodal AI, Big Data, and the technologies reshaping enterprise software in 2026.
                 </p>
             </div>
-            
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Article 1: Multimodal AI -->
-                <article class="blog-card bg-white rounded-2xl shadow-lg overflow-hidden h-full flex flex-col">
+                <article class="blog-card bg-white border border-gray-200 shadow-sm overflow-hidden flex flex-col" data-aos="fade-up">
                     <div class="relative overflow-hidden">
-                        <div class="h-56 bg-gradient-to-br from-fuchsia-600 to-purple-600 flex items-center justify-center relative overflow-hidden">
+                        <div class="h-56 bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center">
                             <i class="fas fa-layer-group text-white text-5xl"></i>
                         </div>
                         <div class="absolute top-4 left-4">
-                            <span class="px-3 py-1 bg-fuchsia-600 text-white text-sm font-medium rounded-full">Multimodal AI</span>
+                            <span class="px-3 py-1 bg-rose-600 text-white text-sm font-medium">Multimodal AI</span>
                         </div>
                     </div>
                     <div class="p-8 flex-1 flex flex-col">
                         <div class="flex items-center text-sm text-gray-500 mb-4">
-                            <i class="fas fa-calendar mr-2"></i>
-                            <span>Feb 28, 2026</span>
-                            <span class="mx-2">•</span>
-                            <i class="fas fa-clock mr-2"></i>
-                            <span>10 min read</span>
+                            <i class="fas fa-calendar mr-2"></i><span>Feb 28, 2026</span>
+                            <span class="mx-2">&bull;</span>
+                            <i class="fas fa-clock mr-2"></i><span>10 min read</span>
                         </div>
-                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Multimodal AI: Beyond Text — Understanding Images, Audio & Video</h3>
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">Multimodal AI: Beyond Text &mdash; Understanding Images, Audio & Video</h3>
                         <p class="text-gray-600 mb-6 flex-1">
                             How models like GPT-5, Gemini 2.0, and Claude 4 process multiple modalities simultaneously, and why multimodal reasoning is the next frontier.
                         </p>
                         <div class="flex items-center justify-between mt-auto">
                             <div class="flex items-center">
-                                <div class="w-10 h-10 bg-gradient-to-r from-fuchsia-500 to-purple-500 rounded-full flex items-center justify-center mr-3">
+                                <div class="w-10 h-10 bg-gradient-to-r from-rose-500 to-pink-500 flex items-center justify-center mr-3">
                                     <span class="text-white font-bold text-sm">MS</span>
                                 </div>
                                 <div>
@@ -384,86 +230,86 @@
                                     <p class="text-xs text-gray-500">CTO</p>
                                 </div>
                             </div>
-                            <button onclick="showBlogModal('multimodal-ai')" class="text-fuchsia-600 font-semibold hover:text-fuchsia-700">
+                            <button onclick="showBlogModal('multimodal-ai')" class="text-rose-600 font-semibold hover:text-rose-700">
                                 Read More <i class="fas fa-arrow-right ml-2"></i>
                             </button>
                         </div>
                     </div>
                 </article>
-                
+
                 <!-- Article 2: Big Data & Lakehouse -->
-                <article class="blog-card bg-white rounded-xl shadow-lg overflow-hidden h-full flex flex-col">
-                    <div class="h-56 bg-gradient-to-br from-slate-600 to-zinc-700 flex items-center justify-center relative overflow-hidden">
+                <article class="blog-card bg-white border border-gray-200 shadow-sm overflow-hidden flex flex-col" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-56 bg-gradient-to-br from-gray-600 to-gray-700 flex items-center justify-center">
                         <i class="fas fa-database text-white text-5xl"></i>
                     </div>
-                    <div class="p-6 flex-1 flex flex-col">
+                    <div class="p-8 flex-1 flex flex-col">
                         <div class="flex items-center mb-3">
-                            <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-sm font-medium">Big Data</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium">Big Data</span>
                             <span class="text-gray-500 text-sm ml-auto flex items-center"><i class="fas fa-calendar-alt mr-1"></i>Feb 25, 2026</span>
                         </div>
-                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Data Lakehouse Architecture: Unifying Analytics at Scale</h3>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Data Lakehouse Architecture: Unifying Analytics at Scale</h3>
                         <p class="text-gray-600 mb-4 flex-1">
                             Why enterprises are adopting lakehouse architectures combining data lake flexibility with warehouse performance for AI-ready data pipelines.
                         </p>
                         <div class="flex items-center justify-between mt-auto">
                             <div class="flex items-center">
-                                <div class="w-8 h-8 bg-gradient-to-r from-slate-500 to-zinc-600 rounded-full flex items-center justify-center mr-3">
+                                <div class="w-8 h-8 bg-gradient-to-r from-gray-500 to-gray-600 flex items-center justify-center mr-3">
                                     <span class="text-white font-bold text-xs">KS</span>
                                 </div>
                                 <span class="text-sm text-gray-600">Keshav Sharma</span>
                             </div>
-                            <button onclick="showBlogModal('data-lakehouse')" class="text-slate-600 font-medium hover:text-slate-700 flex items-center">
+                            <button onclick="showBlogModal('data-lakehouse')" class="text-rose-600 font-medium hover:text-rose-700 flex items-center">
                                 Read More <i class="fas fa-arrow-right ml-1"></i>
                             </button>
                         </div>
                     </div>
                 </article>
-                
-                <!-- Article 3: Generative AI in Enterprise -->
-                <article class="blog-card bg-white rounded-xl shadow-lg overflow-hidden h-full flex flex-col">
-                    <div class="h-56 bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center relative overflow-hidden">
+
+                <!-- Article 3: Generative AI / Enterprise RAG -->
+                <article class="blog-card bg-white border border-gray-200 shadow-sm overflow-hidden flex flex-col" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-56 bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center">
                         <i class="fas fa-wand-magic-sparkles text-white text-5xl"></i>
                     </div>
-                    <div class="p-6 flex-1 flex flex-col">
+                    <div class="p-8 flex-1 flex flex-col">
                         <div class="flex items-center mb-3">
-                            <span class="px-3 py-1 bg-violet-100 text-violet-700 rounded-full text-sm font-medium">Generative AI</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-700 text-sm font-medium">Generative AI</span>
                             <span class="text-gray-500 text-sm ml-auto flex items-center"><i class="fas fa-calendar-alt mr-1"></i>Feb 22, 2026</span>
                         </div>
-                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Enterprise RAG: Building Production-Ready AI Knowledge Systems</h3>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Enterprise RAG: Building Production-Ready AI Knowledge Systems</h3>
                         <p class="text-gray-600 mb-4 flex-1">
                             Complete guide to implementing Retrieval-Augmented Generation with vector databases, chunking strategies, and evaluation frameworks.
                         </p>
                         <div class="flex items-center justify-between mt-auto">
                             <div class="flex items-center">
-                                <div class="w-8 h-8 bg-gradient-to-r from-violet-500 to-purple-600 rounded-full flex items-center justify-center mr-3">
+                                <div class="w-8 h-8 bg-gradient-to-r from-purple-500 to-pink-600 flex items-center justify-center mr-3">
                                     <span class="text-white font-bold text-xs">AP</span>
                                 </div>
                                 <span class="text-sm text-gray-600">Dr. Ananya Patel</span>
                             </div>
-                            <button onclick="showBlogModal('enterprise-rag')" class="text-violet-600 font-medium hover:text-violet-700 flex items-center">
+                            <button onclick="showBlogModal('enterprise-rag')" class="text-purple-600 font-medium hover:text-purple-700 flex items-center">
                                 Read More <i class="fas fa-arrow-right ml-1"></i>
                             </button>
                         </div>
                     </div>
                 </article>
-                
+
                 <!-- Article 4: Autonomous Database -->
-                <article class="blog-card bg-white rounded-xl shadow-lg overflow-hidden">
+                <article class="blog-card bg-white border border-gray-200 shadow-sm overflow-hidden" data-aos="fade-up">
                     <div class="h-48 bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center">
                         <i class="fas fa-server text-white text-4xl"></i>
                     </div>
                     <div class="p-6">
                         <div class="flex items-center mb-3">
-                            <span class="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm">AutoDB</span>
+                            <span class="px-3 py-1 bg-emerald-100 text-emerald-700 text-sm">AutoDB</span>
                             <span class="text-gray-500 text-sm ml-auto">Feb 18, 2026</span>
                         </div>
-                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Self-Healing Databases: AI-Driven Query Optimization</h3>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Self-Healing Databases: AI-Driven Query Optimization</h3>
                         <p class="text-gray-600 mb-4">
                             How autonomous databases use machine learning for automatic indexing, query planning, and performance tuning without DBA intervention.
                         </p>
                         <div class="flex items-center justify-between">
                             <div class="flex items-center">
-                                <div class="w-8 h-8 bg-gradient-to-r from-emerald-500 to-teal-600 rounded-full flex items-center justify-center mr-3">
+                                <div class="w-8 h-8 bg-gradient-to-r from-emerald-500 to-teal-600 flex items-center justify-center mr-3">
                                     <span class="text-white font-bold text-xs">RK</span>
                                 </div>
                                 <span class="text-sm text-gray-600">Raj Kumar</span>
@@ -474,24 +320,24 @@
                         </div>
                     </div>
                 </article>
-                
+
                 <!-- Article 5: AI Coding Assistants -->
-                <article class="blog-card bg-white rounded-xl shadow-lg overflow-hidden">
+                <article class="blog-card bg-white border border-gray-200 shadow-sm overflow-hidden" data-aos="fade-up" data-aos-delay="100">
                     <div class="h-48 bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center">
                         <i class="fas fa-code text-white text-4xl"></i>
                     </div>
                     <div class="p-6">
                         <div class="flex items-center mb-3">
-                            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">Dev Tools</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm">Dev Tools</span>
                             <span class="text-gray-500 text-sm ml-auto">Feb 15, 2026</span>
                         </div>
-                        <h3 class="text-xl font-semibold text-gray-900 mb-3">AI Coding Assistants: Copilot, Cursor & The Future of Development</h3>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">AI Coding Assistants: Copilot, Cursor & The Future of Development</h3>
                         <p class="text-gray-600 mb-4">
                             Comparing the latest AI coding tools and how they're transforming software development workflows for 10x productivity gains.
                         </p>
                         <div class="flex items-center justify-between">
                             <div class="flex items-center">
-                                <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-cyan-600 rounded-full flex items-center justify-center mr-3">
+                                <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-cyan-600 flex items-center justify-center mr-3">
                                     <span class="text-white font-bold text-xs">MS</span>
                                 </div>
                                 <span class="text-sm text-gray-600">Manas Saxena</span>
@@ -502,24 +348,24 @@
                         </div>
                     </div>
                 </article>
-                
+
                 <!-- Article 6: Edge AI & IoT -->
-                <article class="blog-card bg-white rounded-xl shadow-lg overflow-hidden">
+                <article class="blog-card bg-white border border-gray-200 shadow-sm overflow-hidden" data-aos="fade-up" data-aos-delay="200">
                     <div class="h-48 bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center">
                         <i class="fas fa-microchip text-white text-4xl"></i>
                     </div>
                     <div class="p-6">
                         <div class="flex items-center mb-3">
-                            <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm">Edge AI</span>
+                            <span class="px-3 py-1 bg-orange-100 text-orange-700 text-sm">Edge AI</span>
                             <span class="text-gray-500 text-sm ml-auto">Feb 12, 2026</span>
                         </div>
-                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Edge AI: Running LLMs on Local Devices & IoT</h3>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Edge AI: Running LLMs on Local Devices & IoT</h3>
                         <p class="text-gray-600 mb-4">
-                            Deploying compact AI models on edge devices for real-time inference without cloud dependency — privacy, latency, and offline capabilities.
+                            Deploying compact AI models on edge devices for real-time inference without cloud dependency &mdash; privacy, latency, and offline capabilities.
                         </p>
                         <div class="flex items-center justify-between">
                             <div class="flex items-center">
-                                <div class="w-8 h-8 bg-gradient-to-r from-orange-500 to-red-600 rounded-full flex items-center justify-center mr-3">
+                                <div class="w-8 h-8 bg-gradient-to-r from-orange-500 to-red-600 flex items-center justify-center mr-3">
                                     <span class="text-white font-bold text-xs">VN</span>
                                 </div>
                                 <span class="text-sm text-gray-600">Vikram Nair</span>
@@ -530,24 +376,24 @@
                         </div>
                     </div>
                 </article>
-                
+
                 <!-- Article 7: AI Security -->
-                <article class="blog-card bg-white rounded-xl shadow-lg overflow-hidden">
+                <article class="blog-card bg-white border border-gray-200 shadow-sm overflow-hidden" data-aos="fade-up">
                     <div class="h-48 bg-gradient-to-br from-red-500 to-rose-600 flex items-center justify-center">
                         <i class="fas fa-shield-halved text-white text-4xl"></i>
                     </div>
                     <div class="p-6">
                         <div class="flex items-center mb-3">
-                            <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm">AI Security</span>
+                            <span class="px-3 py-1 bg-red-100 text-red-700 text-sm">AI Security</span>
                             <span class="text-gray-500 text-sm ml-auto">Feb 8, 2026</span>
                         </div>
-                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Securing AI Systems: Prompt Injection & Model Safety</h3>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Securing AI Systems: Prompt Injection & Model Safety</h3>
                         <p class="text-gray-600 mb-4">
                             Best practices for defending against adversarial attacks, prompt injection, and building robust guardrails for production AI systems.
                         </p>
                         <div class="flex items-center justify-between">
                             <div class="flex items-center">
-                                <div class="w-8 h-8 bg-gradient-to-r from-red-500 to-rose-600 rounded-full flex items-center justify-center mr-3">
+                                <div class="w-8 h-8 bg-gradient-to-r from-red-500 to-rose-600 flex items-center justify-center mr-3">
                                     <span class="text-white font-bold text-xs">SC</span>
                                 </div>
                                 <span class="text-sm text-gray-600">Dr. Sarah Chen</span>
@@ -558,24 +404,24 @@
                         </div>
                     </div>
                 </article>
-                
-                <!-- Article 8: MLOps & Model Lifecycle -->
-                <article class="blog-card bg-white rounded-xl shadow-lg overflow-hidden">
+
+                <!-- Article 8: MLOps -->
+                <article class="blog-card bg-white border border-gray-200 shadow-sm overflow-hidden" data-aos="fade-up" data-aos-delay="100">
                     <div class="h-48 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
                         <i class="fas fa-cogs text-white text-4xl"></i>
                     </div>
                     <div class="p-6">
                         <div class="flex items-center mb-3">
-                            <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-sm">MLOps</span>
+                            <span class="px-3 py-1 bg-indigo-100 text-indigo-700 text-sm">MLOps</span>
                             <span class="text-gray-500 text-sm ml-auto">Feb 5, 2026</span>
                         </div>
-                        <h3 class="text-xl font-semibold text-gray-900 mb-3">MLOps 2.0: Model Versioning, A/B Testing & Continuous Learning</h3>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">MLOps 2.0: Model Versioning, A/B Testing & Continuous Learning</h3>
                         <p class="text-gray-600 mb-4">
                             Modern MLOps practices for deploying, monitoring, and iterating on AI models in production with feature stores and experiment tracking.
                         </p>
                         <div class="flex items-center justify-between">
                             <div class="flex items-center">
-                                <div class="w-8 h-8 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full flex items-center justify-center mr-3">
+                                <div class="w-8 h-8 bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center mr-3">
                                     <span class="text-white font-bold text-xs">KS</span>
                                 </div>
                                 <span class="text-sm text-gray-600">Keshav Sharma</span>
@@ -586,24 +432,24 @@
                         </div>
                     </div>
                 </article>
-                
+
                 <!-- Article 9: AI Ethics & Governance -->
-                <article class="blog-card bg-white rounded-xl shadow-lg overflow-hidden">
+                <article class="blog-card bg-white border border-gray-200 shadow-sm overflow-hidden" data-aos="fade-up" data-aos-delay="200">
                     <div class="h-48 bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
                         <i class="fas fa-balance-scale text-white text-4xl"></i>
                     </div>
                     <div class="p-6">
                         <div class="flex items-center mb-3">
-                            <span class="px-3 py-1 bg-cyan-100 text-cyan-700 rounded-full text-sm">AI Ethics</span>
+                            <span class="px-3 py-1 bg-cyan-100 text-cyan-700 text-sm">AI Ethics</span>
                             <span class="text-gray-500 text-sm ml-auto">Feb 1, 2026</span>
                         </div>
-                        <h3 class="text-xl font-semibold text-gray-900 mb-3">AI Governance: Compliance Frameworks & Responsible AI</h3>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">AI Governance: Compliance Frameworks & Responsible AI</h3>
                         <p class="text-gray-600 mb-4">
                             Navigating EU AI Act, NIST frameworks, and building responsible AI programs with bias detection and explainability requirements.
                         </p>
                         <div class="flex items-center justify-between">
                             <div class="flex items-center">
-                                <div class="w-8 h-8 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full flex items-center justify-center mr-3">
+                                <div class="w-8 h-8 bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center mr-3">
                                     <span class="text-white font-bold text-xs">AP</span>
                                 </div>
                                 <span class="text-sm text-gray-600">Dr. Ananya Patel</span>
@@ -619,947 +465,692 @@
     </section>
 
     <!-- Newsletter Section -->
-    <section id="newsletter" class="py-20 bg-gradient-to-br from-purple-900 via-indigo-900 to-blue-900 relative overflow-hidden">
-        <!-- Background Pattern -->
+    <section id="newsletter" class="py-20 relative overflow-hidden" style="background: linear-gradient(135deg, #e11d48, #db2777, #ec4899);">
         <div class="absolute inset-0 opacity-10">
-            <div class="absolute top-0 left-0 w-96 h-96 bg-purple-500 rounded-full filter blur-3xl"></div>
-            <div class="absolute bottom-0 right-0 w-96 h-96 bg-blue-500 rounded-full filter blur-3xl"></div>
+            <div class="absolute top-0 left-0 w-full h-full" style="background-image: radial-gradient(circle at 25% 25%, white 1px, transparent 1px); background-size: 40px 40px;"></div>
         </div>
-        
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center mb-12">
-                <span class="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-purple-300 text-sm font-semibold mb-4">
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="inline-flex items-center px-4 py-2 bg-white/20 backdrop-blur-sm text-white text-sm font-semibold mb-4">
                     <i class="fas fa-envelope mr-2"></i>Stay Updated
                 </span>
-                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
-                    Subscribe to Our <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">AI Newsletter</span>
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">
+                    Subscribe to Our AI Newsletter
                 </h2>
-                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                <p class="text-lg text-white/90 max-w-3xl mx-auto">
                     Get weekly insights on AI Agents, GenAI, Big Data, and emerging technologies delivered straight to your inbox. Join 15,000+ tech leaders.
                 </p>
             </div>
 
-            <div class="max-w-2xl mx-auto">
+            <div class="max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">
                 <form class="flex flex-col sm:flex-row gap-4 mb-8">
-                    <input type="email" placeholder="Enter your email address" 
-                           class="flex-1 px-6 py-4 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
-                    <button type="submit" class="px-8 py-4 bg-gradient-to-r from-purple-600 to-cyan-600 text-white font-semibold rounded-xl hover:from-purple-500 hover:to-cyan-500 transition-all duration-300 shadow-lg hover:shadow-purple-500/25 whitespace-nowrap">
+                    <input type="email" placeholder="Enter your email address" class="flex-1 px-6 py-4 bg-white/10 backdrop-blur-sm border border-white/20 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-transparent">
+                    <button type="submit" class="px-8 py-4 bg-white text-rose-600 font-semibold hover:bg-gray-50 transition-all duration-300 shadow-lg whitespace-nowrap">
                         <i class="fas fa-paper-plane mr-2"></i>Subscribe Now
                     </button>
                 </form>
-                
-                <div class="flex flex-wrap justify-center gap-6 text-gray-400 text-sm">
-                    <div class="flex items-center">
-                        <i class="fas fa-check-circle text-green-400 mr-2"></i>
-                        Weekly AI Insights
-                    </div>
-                    <div class="flex items-center">
-                        <i class="fas fa-check-circle text-green-400 mr-2"></i>
-                        Exclusive Research
-                    </div>
-                    <div class="flex items-center">
-                        <i class="fas fa-check-circle text-green-400 mr-2"></i>
-                        Industry Trends
-                    </div>
-                    <div class="flex items-center">
-                        <i class="fas fa-check-circle text-green-400 mr-2"></i>
-                        No Spam, Unsubscribe Anytime
-                    </div>
+                <div class="flex flex-wrap justify-center gap-6 text-white/80 text-sm">
+                    <div class="flex items-center"><i class="fas fa-check-circle text-white mr-2"></i>Weekly AI Insights</div>
+                    <div class="flex items-center"><i class="fas fa-check-circle text-white mr-2"></i>Exclusive Research</div>
+                    <div class="flex items-center"><i class="fas fa-check-circle text-white mr-2"></i>Industry Trends</div>
+                    <div class="flex items-center"><i class="fas fa-check-circle text-white mr-2"></i>No Spam</div>
                 </div>
             </div>
 
-            <!-- Newsletter Stats -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 max-w-4xl mx-auto">
-                <div class="text-center p-6 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 max-w-4xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+                <div class="text-center p-6 bg-white/10 backdrop-blur-sm border border-white/20">
                     <div class="text-3xl font-bold text-white mb-2">15K+</div>
-                    <div class="text-gray-400 text-sm">Subscribers</div>
+                    <div class="text-white/70 text-sm">Subscribers</div>
                 </div>
-                <div class="text-center p-6 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10">
+                <div class="text-center p-6 bg-white/10 backdrop-blur-sm border border-white/20">
                     <div class="text-3xl font-bold text-white mb-2">200+</div>
-                    <div class="text-gray-400 text-sm">Articles Published</div>
+                    <div class="text-white/70 text-sm">Articles Published</div>
                 </div>
-                <div class="text-center p-6 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10">
+                <div class="text-center p-6 bg-white/10 backdrop-blur-sm border border-white/20">
                     <div class="text-3xl font-bold text-white mb-2">45%</div>
-                    <div class="text-gray-400 text-sm">Avg Open Rate</div>
+                    <div class="text-white/70 text-sm">Avg Open Rate</div>
                 </div>
-                <div class="text-center p-6 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10">
+                <div class="text-center p-6 bg-white/10 backdrop-blur-sm border border-white/20">
                     <div class="text-3xl font-bold text-white mb-2">100+</div>
-                    <div class="text-gray-400 text-sm">Companies Trust Us</div>
+                    <div class="text-white/70 text-sm">Companies Trust Us</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Blog Modal -->
-    <div id="blogModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
-        <div id="blogModalOverlay" class="absolute inset-0"></div>
-        <div id="blogModalContent" class="relative bg-white rounded-2xl max-w-4xl max-h-[90vh] overflow-y-auto mx-4 transform scale-95 opacity-0">
-            <!-- Modal Header -->
-            <div class="sticky top-0 bg-white border-b border-gray-200 px-8 py-6 flex items-center justify-between rounded-t-2xl">
-                <div class="flex items-center">
-                    <div id="blogModalIcon" class="w-16 h-16 rounded-xl flex items-center justify-center mr-4">
-                        <i id="blogModalIconElement" class="text-white text-2xl"></i>
-                    </div>
-                    <div>
-                        <h2 id="blogModalTitle" class="text-3xl font-bold text-gray-900"></h2>
-                        <div class="flex items-center space-x-4 mt-2">
-                            <span id="blogModalDate" class="text-sm text-gray-500"></span>
-                            <span class="text-gray-400">•</span>
-                            <span id="blogModalReadTime" class="text-sm text-gray-500"></span>
-                            <span class="text-gray-400">•</span>
-                            <span id="blogModalAuthor" class="text-sm text-gray-600 font-medium"></span>
+    <!-- Footer -->
+    <footer class="bg-gray-50 pt-16 pb-8 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ec4899" stroke-width="0.5"/></pattern></defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+        </div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <img src="../saivvyMain.jpeg" alt="Saivyy Technologies Logo" class="w-12 h-12 border-2 border-pink-100 shadow-sm">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900" style="font-family: 'Space Grotesk', sans-serif;">Saivyy<span class="text-rose-600">Tech</span></h3>
+                            <p class="text-pink-500 text-sm font-medium">AI Innovation Leaders</p>
                         </div>
                     </div>
+                    <p class="text-gray-600 leading-relaxed mb-6">Pioneering the future with cutting-edge AI and Generative AI solutions. We transform businesses through intelligent automation.</p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-10 h-10 bg-white border border-gray-200 flex items-center justify-center text-gray-500 hover:text-rose-600 hover:border-rose-300 transition-all duration-300" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://x.com/SaivyyTech" class="w-10 h-10 bg-white border border-gray-200 flex items-center justify-center text-gray-500 hover:text-rose-600 hover:border-rose-300 transition-all duration-300" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/saivyy_technologies/" class="w-10 h-10 bg-white border border-gray-200 flex items-center justify-center text-gray-500 hover:text-pink-500 hover:border-pink-300 transition-all duration-300" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </div>
                 </div>
-                <button id="closeBlogModal" class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-                    <i class="fas fa-times text-gray-500 text-xl"></i>
-                </button>
+                <div>
+                    <h4 class="text-lg font-bold text-gray-900 mb-6 flex items-center"><i class="fas fa-link text-pink-500 mr-2"></i>Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="about.html" class="flex items-center text-gray-600 hover:text-rose-600 transition-colors"><i class="fas fa-chevron-right text-xs text-pink-400 mr-2"></i>About Us</a></li>
+                        <li><a href="solutions.html" class="flex items-center text-gray-600 hover:text-rose-600 transition-colors"><i class="fas fa-chevron-right text-xs text-pink-400 mr-2"></i>Our Solutions</a></li>
+                        <li><a href="products.html" class="flex items-center text-gray-600 hover:text-rose-600 transition-colors"><i class="fas fa-chevron-right text-xs text-pink-400 mr-2"></i>Products</a></li>
+                        <li><a href="portfolio.html" class="flex items-center text-gray-600 hover:text-rose-600 transition-colors"><i class="fas fa-chevron-right text-xs text-pink-400 mr-2"></i>Portfolio</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold text-gray-900 mb-6 flex items-center"><i class="fas fa-cogs text-pink-500 mr-2"></i>Services</h4>
+                    <ul class="space-y-3">
+                        <li><span class="flex items-center text-gray-600"><i class="fas fa-chevron-right text-xs text-pink-400 mr-2"></i>AI Automation</span></li>
+                        <li><span class="flex items-center text-gray-600"><i class="fas fa-chevron-right text-xs text-pink-400 mr-2"></i>Generative AI</span></li>
+                        <li><span class="flex items-center text-gray-600"><i class="fas fa-chevron-right text-xs text-pink-400 mr-2"></i>Machine Learning</span></li>
+                        <li><span class="flex items-center text-gray-600"><i class="fas fa-chevron-right text-xs text-pink-400 mr-2"></i>Data Analytics</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold text-gray-900 mb-6 flex items-center"><i class="fas fa-envelope text-pink-500 mr-2"></i>Contact</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start space-x-3">
+                            <div class="w-9 h-9 bg-white border border-gray-200 flex items-center justify-center flex-shrink-0"><i class="fas fa-globe text-pink-500 text-sm"></i></div>
+                            <div><p class="text-gray-900 font-medium text-sm">Company</p><p class="text-gray-600 text-sm">Saivyy Technologies</p></div>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <div class="w-9 h-9 bg-white border border-gray-200 flex items-center justify-center flex-shrink-0"><i class="fas fa-phone text-pink-500 text-sm"></i></div>
+                            <div><p class="text-gray-900 font-medium text-sm">Phone</p><p class="text-gray-600 text-sm">+91 9318381279</p></div>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <div class="w-9 h-9 bg-white border border-gray-200 flex items-center justify-center flex-shrink-0"><i class="fas fa-envelope text-pink-500 text-sm"></i></div>
+                            <div><p class="text-gray-900 font-medium text-sm">Email</p><p class="text-gray-600 text-sm break-all">founder@saivyytechnologies.in</p></div>
+                        </li>
+                    </ul>
+                </div>
             </div>
-
-            <!-- Modal Content -->
-            <div class="p-8">
-                <!-- Article Content -->
-                <div class="prose prose-lg max-w-none mb-8">
-                    <div id="blogModalIntro" class="text-xl text-gray-700 leading-relaxed mb-6"></div>
-                    
-                    <!-- Key Points Section -->
-                    <div class="mb-8">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
-                            <i class="fas fa-lightbulb text-yellow-500 mr-3"></i>
-                            Key Insights
-                        </h3>
-                        <ul id="blogModalKeyPoints" class="space-y-3"></ul>
-                    </div>
-
-                    <!-- Main Content -->
-                    <div class="mb-8">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
-                            <i class="fas fa-book-open text-blue-500 mr-3"></i>
-                            Full Article
-                        </h3>
-                        <div id="blogModalMainContent" class="text-gray-700 leading-relaxed space-y-4"></div>
-                    </div>
-
-                    <!-- Technical Details -->
-                    <div class="mb-8">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
-                            <i class="fas fa-code text-purple-500 mr-3"></i>
-                            Technical Details
-                        </h3>
-                        <ul id="blogModalTechnical" class="space-y-3"></ul>
-                    </div>
-
-                    <!-- Practical Applications -->
-                    <div class="mb-8">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
-                            <i class="fas fa-rocket text-green-500 mr-3"></i>
-                            Practical Applications
-                        </h3>
-                        <ul id="blogModalApplications" class="space-y-3"></ul>
-                    </div>
-
-                    <!-- Conclusion -->
-                    <div class="mb-8">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
-                            <i class="fas fa-flag-checkered text-orange-500 mr-3"></i>
-                            Conclusion
-                        </h3>
-                        <p id="blogModalConclusion" class="text-gray-700 leading-relaxed"></p>
+            <div class="border-t border-gray-200 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                    <div class="text-center md:text-left">
+                        <p class="text-gray-500">&copy; 2025 <span class="text-rose-600 font-semibold">Saivyy Technologies</span>. All rights reserved.</p>
+                        <p class="text-gray-400 text-sm mt-1">Pioneering AI Innovation Since 2024</p>
                     </div>
                 </div>
-
-                <!-- Tags -->
-                <div class="mb-8">
-                    <div id="blogModalTags" class="flex flex-wrap gap-2"></div>
+                <div class="mt-6 relative">
+                    <div class="h-px bg-gradient-to-r from-transparent via-pink-300 to-transparent"></div>
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2"><div class="w-2.5 h-2.5 bg-pink-400 rounded-full"></div></div>
                 </div>
+            </div>
+        </div>
+    </footer>
 
-                <!-- Share Section -->
-                <div class="border-t border-gray-200 pt-6">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center space-x-4">
-                            <span class="text-gray-600 font-medium">Share this article:</span>
-                            <button onclick="shareArticle('twitter')" class="w-10 h-10 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center hover:bg-blue-200 transition-colors">
-                                <i class="fab fa-twitter"></i>
-                            </button>
-                            <button onclick="shareArticle('linkedin')" class="w-10 h-10 bg-blue-100 text-blue-700 rounded-lg flex items-center justify-center hover:bg-blue-200 transition-colors">
-                                <i class="fab fa-linkedin"></i>
-                            </button>
-                            <button onclick="shareArticle('facebook')" class="w-10 h-10 bg-blue-100 text-blue-800 rounded-lg flex items-center justify-center hover:bg-blue-200 transition-colors">
-                                <i class="fab fa-facebook"></i>
-                            </button>
+    <!-- Blog Modal -->
+    <div id="blogModal" class="fixed inset-0 z-50 hidden">
+        <div id="blogModalOverlay" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+        <div class="relative z-10 flex items-center justify-center min-h-screen p-4">
+            <div id="blogModalContent" class="bg-white shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto transform transition-all duration-300 scale-95 opacity-0">
+                <div class="sticky top-0 bg-white border-b border-gray-200 px-8 py-6 flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div id="blogModalIcon" class="w-14 h-14 flex items-center justify-center mr-4">
+                            <i id="blogModalIconElement" class="text-white text-2xl"></i>
                         </div>
-                        <button onclick="closeBlogModal()" class="px-6 py-3 bg-gray-100 text-gray-700 font-semibold rounded-lg hover:bg-gray-200 transition-colors">
-                            Close Article
-                        </button>
+                        <div>
+                            <h2 id="blogModalTitle" class="text-2xl font-bold text-gray-900"></h2>
+                            <div class="flex items-center space-x-4 mt-2">
+                                <span id="blogModalDate" class="text-sm text-gray-500"></span>
+                                <span class="text-gray-400">&bull;</span>
+                                <span id="blogModalReadTime" class="text-sm text-gray-500"></span>
+                                <span class="text-gray-400">&bull;</span>
+                                <span id="blogModalAuthor" class="text-sm text-gray-600 font-medium"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="closeBlogModal" class="p-2 hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-times text-gray-500 text-xl"></i>
+                    </button>
+                </div>
+                <div class="p-8">
+                    <div class="prose prose-lg max-w-none mb-8">
+                        <div id="blogModalIntro" class="text-xl text-gray-700 leading-relaxed mb-6"></div>
+                        <div class="mb-8">
+                            <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center"><i class="fas fa-lightbulb text-amber-500 mr-3"></i>Key Insights</h3>
+                            <ul id="blogModalKeyPoints" class="space-y-3"></ul>
+                        </div>
+                        <div class="mb-8">
+                            <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center"><i class="fas fa-book-open text-rose-500 mr-3"></i>Full Article</h3>
+                            <div id="blogModalMainContent" class="text-gray-700 leading-relaxed space-y-4"></div>
+                        </div>
+                        <div class="mb-8">
+                            <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center"><i class="fas fa-code text-purple-500 mr-3"></i>Technical Details</h3>
+                            <ul id="blogModalTechnical" class="space-y-3"></ul>
+                        </div>
+                        <div class="mb-8">
+                            <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center"><i class="fas fa-rocket text-green-500 mr-3"></i>Practical Applications</h3>
+                            <ul id="blogModalApplications" class="space-y-3"></ul>
+                        </div>
+                        <div class="mb-8">
+                            <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center"><i class="fas fa-flag-checkered text-rose-500 mr-3"></i>Conclusion</h3>
+                            <p id="blogModalConclusion" class="text-gray-700 leading-relaxed"></p>
+                        </div>
+                    </div>
+                    <div class="mb-8">
+                        <div id="blogModalTags" class="flex flex-wrap gap-2"></div>
+                    </div>
+                    <div class="border-t border-gray-200 pt-6">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <span class="text-gray-600 font-medium">Share:</span>
+                                <button onclick="shareArticle('twitter')" class="w-10 h-10 bg-rose-50 text-rose-600 flex items-center justify-center hover:bg-rose-100 transition-colors"><i class="fab fa-twitter"></i></button>
+                                <button onclick="shareArticle('linkedin')" class="w-10 h-10 bg-rose-50 text-rose-600 flex items-center justify-center hover:bg-rose-100 transition-colors"><i class="fab fa-linkedin"></i></button>
+                                <button onclick="shareArticle('facebook')" class="w-10 h-10 bg-rose-50 text-rose-600 flex items-center justify-center hover:bg-rose-100 transition-colors"><i class="fab fa-facebook"></i></button>
+                            </div>
+                            <button onclick="closeBlogModal()" class="px-6 py-3 bg-gray-100 text-gray-700 font-semibold hover:bg-gray-200 transition-colors">Close Article</button>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-
-    <!-- Footer -->
-    <footer class="relative overflow-hidden">
-        <!-- Futuristic Footer Background -->
-        <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900">
-            <!-- Neural Network Pattern -->
-            <div class="absolute inset-0 opacity-20">
-                <svg class="w-full h-full" viewBox="0 0 1200 600">
-                    <defs>
-                        <pattern id="footerGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="url(#footerGridGradient)" stroke-width="0.5"/>
-                        </pattern>
-                        <linearGradient id="footerGridGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:0.4" />
-                            <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0.2" />
-                        </linearGradient>
-                    </defs>
-                    <rect width="100%" height="100%" fill="url(#footerGrid)" />
-                </svg>
-            </div>
-            
-            <!-- Floating Elements -->
-            <div class="absolute inset-0 overflow-hidden pointer-events-none">
-                <div class="absolute top-10 left-10 w-24 h-24 bg-blue-500/10 rounded-full animate-float"></div>
-                <div class="absolute top-20 right-20 w-32 h-32 bg-indigo-500/10 rounded-full animate-pulse-slow"></div>
-                <div class="absolute bottom-10 left-1/3 w-20 h-20 bg-purple-500/10 rounded-full animate-bounce-slow"></div>
-                <div class="absolute bottom-20 right-1/4 w-28 h-28 bg-cyan-500/10 rounded-full animate-float" style="animation-delay: 1s"></div>
-            </div>
-            
-            <!-- Circuit Lines -->
-            <div class="absolute inset-0 opacity-30">
-                <svg class="w-full h-full" viewBox="0 0 1200 600">
-                    <path class="animate-pulse" d="M0,300 Q300,150 600,300 T1200,300" stroke="url(#footerCircuitGradient)" stroke-width="1" fill="none"/>
-                    <path class="animate-pulse" d="M0,200 Q400,50 800,200 T1200,200" stroke="url(#footerCircuitGradient)" stroke-width="1" fill="none" style="animation-delay: 0.5s"/>
-                    <path class="animate-pulse" d="M0,400 Q200,550 400,400 T800,400 T1200,400" stroke="url(#footerCircuitGradient)" stroke-width="1" fill="none" style="animation-delay: 1s"/>
-                    <defs>
-                        <linearGradient id="footerCircuitGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:0" />
-                            <stop offset="50%" style="stop-color:#3b82f6;stop-opacity:0.8" />
-                            <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0" />
-                        </linearGradient>
-                    </defs>
-                </svg>
-            </div>
-        </div>
-        
-        <div class="container mx-auto px-6 py-20 relative z-10">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-                <!-- Company Info -->
-                <div class="lg:col-span-2" data-aos="fade-up" data-aos-delay="100">
-                    <div class="mb-8">
-                        <div class="flex items-center space-x-4 mb-6">
-                            <div class="relative">
-                                <img src="../saivvyMain.jpeg" alt="Saivyy Technologies Logo" class="w-16 h-16 rounded-full border-2 border-blue-400/30 shadow-lg shadow-blue-400/20">
-                                <div class="absolute inset-0 rounded-full bg-gradient-to-r from-blue-400/20 to-purple-400/20 animate-pulse"></div>
-                            </div>
-                            <div>
-                                <h3 class="text-3xl font-playfair font-bold bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">Saivyy Technologies</h3>
-                                <p class="text-blue-300 font-medium">AI Innovation Leaders</p>
-                            </div>
-                        </div>
-                        
-                        <p class="text-gray-300 leading-relaxed mb-8 max-w-lg text-lg">
-                            Pioneering the future with cutting-edge AI and Generative AI solutions. 
-                            We transform businesses through intelligent automation and innovation.
-                        </p>
-                        
-                        <!-- Social Media Links -->
-                        <div class="flex space-x-4">
-                            <a href="#" class="group relative w-12 h-12 bg-gradient-to-r from-blue-600/20 to-blue-700/20 backdrop-blur-sm border border-blue-400/30 rounded-xl flex items-center justify-center text-blue-400 hover:text-white hover:border-blue-400 transition-all duration-300 transform hover:scale-110 hover:rotate-6" target="_blank">
-                                <i class="fab fa-linkedin-in text-lg"></i>
-                                <div class="absolute inset-0 bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
-                            </a>
-                            <a href="https://x.com/SaivyyTech" class="group relative w-12 h-12 bg-gradient-to-r from-sky-500/20 to-sky-600/20 backdrop-blur-sm border border-sky-400/30 rounded-xl flex items-center justify-center text-sky-400 hover:text-white hover:border-sky-400 transition-all duration-300 transform hover:scale-110 hover:rotate-6" target="_blank">
-                                <i class="fab fa-twitter text-lg"></i>
-                                <div class="absolute inset-0 bg-gradient-to-r from-sky-500 to-sky-600 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
-                            </a>
-                            <a href="https://www.instagram.com/saivyy_technologies/" class="group relative w-12 h-12 bg-gradient-to-r from-pink-500/20 to-rose-500/20 backdrop-blur-sm border border-pink-400/30 rounded-xl flex items-center justify-center text-pink-400 hover:text-white hover:border-pink-400 transition-all duration-300 transform hover:scale-110 hover:rotate-6" target="_blank">
-                                <i class="fab fa-instagram text-lg"></i>
-                                <div class="absolute inset-0 bg-gradient-to-r from-pink-500 to-rose-500 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Quick Links -->
-                <div data-aos="fade-up" data-aos-delay="200">
-                    <h4 class="text-xl font-bold mb-8 text-white flex items-center">
-                        <i class="fas fa-link text-blue-400 mr-3 animate-pulse"></i>
-                        Quick Links
-                    </h4>
-                    <ul class="space-y-4">
-                        <li>
-                            <a href="about.html" class="group flex items-center space-x-3 text-gray-300 hover:text-blue-400 transition-all duration-300 transform hover:translate-x-2">
-                                <div class="w-2 h-2 bg-blue-400 rounded-full group-hover:scale-150 transition-transform duration-300"></div>
-                                <span class="font-medium">About Us</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="solutions.html" class="group flex items-center space-x-3 text-gray-300 hover:text-blue-400 transition-all duration-300 transform hover:translate-x-2">
-                                <div class="w-2 h-2 bg-blue-400 rounded-full group-hover:scale-150 transition-transform duration-300"></div>
-                                <span class="font-medium">Our Solutions</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="portfolio.html" class="group flex items-center space-x-3 text-gray-300 hover:text-blue-400 transition-all duration-300 transform hover:translate-x-2">
-                                <div class="w-2 h-2 bg-blue-400 rounded-full group-hover:scale-150 transition-transform duration-300"></div>
-                                <span class="font-medium">Portfolio</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="blog.html" class="group flex items-center space-x-3 text-gray-300 hover:text-blue-400 transition-all duration-300 transform hover:translate-x-2">
-                                <div class="w-2 h-2 bg-blue-400 rounded-full group-hover:scale-150 transition-transform duration-300"></div>
-                                <span class="font-medium">Blog</span>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-                
-                <!-- Services -->
-                <div data-aos="fade-up" data-aos-delay="300">
-                    <h4 class="text-xl font-bold mb-8 text-white flex items-center">
-                        <i class="fas fa-cogs text-purple-400 mr-3 animate-spin-slow"></i>
-                        Services
-                    </h4>
-                    <ul class="space-y-4">
-                        <li>
-                            <div class="group flex items-center space-x-3 text-gray-300">
-                                <div class="w-2 h-2 bg-purple-400 rounded-full group-hover:scale-150 transition-transform duration-300"></div>
-                                <span class="font-medium">AI Automation</span>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="group flex items-center space-x-3 text-gray-300">
-                                <div class="w-2 h-2 bg-purple-400 rounded-full group-hover:scale-150 transition-transform duration-300"></div>
-                                <span class="font-medium">Generative AI</span>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="group flex items-center space-x-3 text-gray-300">
-                                <div class="w-2 h-2 bg-purple-400 rounded-full group-hover:scale-150 transition-transform duration-300"></div>
-                                <span class="font-medium">Machine Learning</span>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="group flex items-center space-x-3 text-gray-300">
-                                <div class="w-2 h-2 bg-purple-400 rounded-full group-hover:scale-150 transition-transform duration-300"></div>
-                                <span class="font-medium">Data Analytics</span>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-                
-                <!-- Contact Info -->
-                <div data-aos="fade-up" data-aos-delay="400">
-                    <h4 class="text-xl font-bold mb-8 text-white flex items-center">
-                        <i class="fas fa-envelope text-cyan-400 mr-3 animate-pulse"></i>
-                        Contact
-                    </h4>
-                    <ul class="space-y-6">
-                        <li class="flex items-start space-x-4">
-                            <div class="w-10 h-10 bg-gradient-to-r from-green-500/20 to-emerald-500/20 backdrop-blur-sm border border-green-400/30 rounded-lg flex items-center justify-center flex-shrink-0">
-                                <i class="fas fa-globe text-green-400 text-sm"></i>
-                            </div>
-                            <div>
-                                <p class="text-white font-medium">Company</p>
-                                <p class="text-gray-300 text-sm">Saivyy Technologies</p>
-                            </div>
-                        </li>
-                        <li class="flex items-start space-x-4">
-                            <div class="w-10 h-10 bg-gradient-to-r from-blue-500/20 to-blue-600/20 backdrop-blur-sm border border-blue-400/30 rounded-lg flex items-center justify-center flex-shrink-0">
-                                <i class="fas fa-phone text-blue-400 text-sm"></i>
-                            </div>
-                            <div>
-                                <p class="text-white font-medium">Phone</p>
-                                <p class="text-gray-300 text-sm">+91 9318381279</p>
-                            </div>
-                        </li>
-                        <li class="flex items-start space-x-4">
-                            <div class="w-10 h-10 bg-gradient-to-r from-purple-500/20 to-purple-600/20 backdrop-blur-sm border border-purple-400/30 rounded-lg flex items-center justify-center flex-shrink-0">
-                                <i class="fas fa-envelope text-purple-400 text-sm"></i>
-                            </div>
-                            <div>
-                                <p class="text-white font-medium">Email</p>
-                                <p class="text-gray-300 text-sm break-all">founder@saivyytechnologies.in</p>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            
-            <!-- Footer Bottom -->
-            <div class="border-t border-gray-700/50 mt-16 pt-8" data-aos="fade-up" data-aos-delay="500">
-                <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-                    <div class="text-center md:text-left">
-                        <p class="text-gray-400 text-lg">&copy; 2025 <span class="text-blue-400 font-semibold">Saivyy Technologies</span>. All rights reserved.</p>
-                        <p class="text-gray-500 text-sm mt-1">Pioneering AI Innovation Since 2024</p>
-                    </div>
-                    
-                </div>
-                
-                <!-- Animated Divider -->
-                <div class="mt-8 relative">
-                    <div class="h-px bg-gradient-to-r from-transparent via-blue-400/50 to-transparent animate-pulse"></div>
-                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                        <div class="w-3 h-3 bg-blue-400 rounded-full animate-ping"></div>
-                        <div class="absolute inset-0 w-3 h-3 bg-blue-400 rounded-full animate-pulse"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </footer>
-
     <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        
-        
-        // Blog Modal Functionality
-        function showBlogModal(articleId) {
-            const blogData = {
-                'featured-ai-future': {
-                    title: 'The Future of Generative AI: What to Expect in 2024',
-                    date: 'December 15, 2024',
-                    readTime: '12 min read',
-                    author: 'Dr. Sarah Chen',
-                    icon: 'fas fa-robot',
-                    iconBg: 'bg-gradient-to-r from-blue-500 to-indigo-600',
-                    intro: 'Generative AI is revolutionizing how we create, innovate, and solve complex problems. As we enter 2024, the landscape of artificial intelligence is evolving at an unprecedented pace, bringing transformative changes across industries.',
-                    keyPoints: [
-                        'GPT-5 and beyond: Next-generation language models with enhanced reasoning capabilities',
-                        'Multimodal AI systems that seamlessly integrate text, image, video, and audio',
-                        'AI agents capable of complex task automation and decision-making',
-                        'Democratization of AI tools making advanced capabilities accessible to everyone',
-                        'Ethical AI frameworks becoming mandatory for enterprise deployments'
-                    ],
-                    mainContent: [
-                        'The evolution of generative AI has been nothing short of remarkable. From simple text generation to complex multimodal systems, we are witnessing a paradigm shift in how machines understand and create content.',
-                        'Large Language Models (LLMs) are becoming more sophisticated, with capabilities extending far beyond text generation. These models now demonstrate advanced reasoning, mathematical problem-solving, and even creative thinking that rivals human capabilities.',
-                        'The integration of AI into everyday workflows is accelerating. Companies are deploying AI assistants that can handle complex tasks, from code generation to strategic planning, fundamentally changing how we work.',
-                        'However, with great power comes great responsibility. The AI community is increasingly focused on developing robust safety measures, alignment techniques, and ethical guidelines to ensure these powerful tools benefit humanity.'
-                    ],
-                    technical: [
-                        'Transformer architectures evolving with mixture-of-experts models',
-                        'Reinforcement Learning from Human Feedback (RLHF) improvements',
-                        'Constitutional AI and advanced alignment techniques',
-                        'Efficient fine-tuning methods like LoRA and QLoRA',
-                        'Edge AI deployment strategies for real-time applications'
-                    ],
-                    applications: [
-                        'Automated content creation for marketing and media',
-                        'AI-powered drug discovery and molecular design',
-                        'Personalized education with adaptive learning systems',
-                        'Advanced code generation and software development',
-                        'Creative industries transformation with AI art and music'
-                    ],
-                    conclusion: 'The future of generative AI is bright and full of possibilities. As we move forward, the key will be balancing innovation with responsibility, ensuring that these powerful technologies are developed and deployed in ways that benefit all of humanity.',
-                    tags: ['AI Trends', 'Generative AI', 'Machine Learning', 'Future Tech', 'Innovation']
-                },
-                'ai-future-trends': {
-                    title: 'The Future of Artificial Intelligence: Trends to Watch',
-                    date: 'Dec 10, 2024',
-                    readTime: '8 min read',
-                    author: 'Dr. Sarah Chen',
-                    icon: 'fas fa-brain',
-                    iconBg: 'bg-gradient-to-r from-blue-600 to-purple-600',
-                    intro: 'Artificial Intelligence is reshaping industries at an unprecedented pace. From healthcare to finance, AI technologies are driving innovation and creating new possibilities that were once thought impossible. As we look toward 2025, several key trends are emerging that will define the future of AI.',
-                    keyPoints: [
-                        'Generative AI becoming mainstream across all industries and business functions',
-                        'Multimodal AI systems integrating text, vision, audio, and sensor data seamlessly',
-                        'AI agents capable of autonomous task execution and complex reasoning',
-                        'Democratization of AI development through no-code and low-code platforms',
-                        'Quantum-AI convergence promising exponential computational breakthroughs'
-                    ],
-                    mainContent: [
-                        'The AI landscape in 2024 has been marked by unprecedented growth and adoption. What started as experimental technology has become essential infrastructure for modern businesses. Generative AI, in particular, has moved beyond content creation to become a fundamental tool for problem-solving across industries.',
-                        'Multimodal AI represents the next frontier, where systems can understand and generate content across multiple data types simultaneously. These systems can analyze images while reading text, understand speech while processing visual cues, and create rich, contextual responses that mirror human-like understanding.',
-                        'The emergence of AI agents marks a significant shift from reactive to proactive AI systems. These agents can plan, execute complex tasks, learn from outcomes, and adapt their strategies—bringing us closer to artificial general intelligence.',
-                        'Perhaps most importantly, AI is becoming democratized. Advanced capabilities that once required PhD-level expertise are now accessible through intuitive interfaces, enabling small businesses and individual creators to leverage enterprise-grade AI tools.'
-                    ],
-                    technical: [
-                        'Transformer architectures evolving with mixture-of-experts and sparse attention',
-                        'Reinforcement Learning from Human Feedback (RLHF) improving model alignment',
-                        'Federated learning enabling privacy-preserving distributed AI training',
-                        'Neural architecture search automating optimal model design',
-                        'Quantum machine learning algorithms for exponential speedups'
-                    ],
-                    applications: [
-                        'Autonomous research and development in pharmaceutical companies',
-                        'Real-time personalization in e-commerce and entertainment platforms',
-                        'Predictive maintenance preventing equipment failures before they occur',
-                        'Climate modeling and environmental impact prediction systems',
-                        'Financial risk assessment and algorithmic trading optimization'
-                    ],
-                    conclusion: 'The future of AI is not just about technological advancement—it\'s about creating systems that augment human capabilities while addressing global challenges. As we move forward, the organizations that succeed will be those that thoughtfully integrate AI into their operations while maintaining ethical standards and human-centered design principles.',
-                    tags: ['AI Technology', 'Future Trends', 'Digital Transformation', 'Innovation', 'Machine Learning']
-                },
-                'computer-vision': {
-                    title: 'Computer Vision in Healthcare: Saving Lives with AI',
-                    date: 'Dec 8, 2024',
-                    readTime: '10 min read',
-                    author: 'Michael Rodriguez',
-                    icon: 'fas fa-eye',
-                    iconBg: 'bg-gradient-to-r from-purple-500 to-pink-600',
-                    intro: 'Computer vision is revolutionizing healthcare by enabling early disease detection, improving diagnostic accuracy, and assisting in complex surgical procedures. From detecting cancer in its earliest stages to guiding robotic surgery, this technology is literally saving lives every day and transforming patient care worldwide.',
-                    keyPoints: [
-                        'AI systems detecting cancer with 96% accuracy, outperforming human radiologists in early-stage identification',
-                        'Real-time surgical guidance systems reducing operation times by 35% and complications by 40%',
-                        'Automated screening programs processing over 10 million medical images annually with instant results',
-                        'Telemedicine platforms bringing expert diagnostic capabilities to remote and underserved communities',
-                        'Predictive analytics identifying at-risk patients 2-3 years before symptoms manifest'
-                    ],
-                    mainContent: [
-                        'The integration of computer vision in healthcare represents one of the most impactful applications of artificial intelligence in modern medicine. Medical imaging, which generates over 30 billion images annually worldwide, has been fundamentally transformed by deep learning algorithms that can detect patterns invisible to the human eye.',
-                        'In radiology, AI systems are now capable of identifying early-stage cancers, fractures, and abnormalities with remarkable precision. Google\'s DeepMind has developed systems that can diagnose over 50 eye diseases with 94% accuracy, while IBM Watson for Oncology assists oncologists in treatment planning by analyzing vast amounts of medical literature and patient data.',
-                        'Surgical applications have seen equally impressive advances. Computer vision-guided robotic systems like the da Vinci Surgical System now incorporate real-time tissue recognition, enabling surgeons to perform minimally invasive procedures with unprecedented precision. These systems can identify critical structures, predict optimal incision paths, and even detect potential complications before they occur.',
-                        'The COVID-19 pandemic served as a catalyst for widespread adoption of these technologies. AI systems were rapidly deployed to analyze chest X-rays and CT scans for COVID-19 detection, processing thousands of images daily when testing capacity was limited. This demonstrated the scalability and reliability of computer vision in crisis situations.'
-                    ],
-                    technical: [
-                        'Advanced Convolutional Neural Networks (CNNs) with ResNet and EfficientNet architectures for medical image classification',
-                        'U-Net and V-Net architectures for precise medical image segmentation and 3D volume analysis',
-                        'Transfer learning techniques leveraging pre-trained models on massive medical imaging datasets',
-                        'DICOM (Digital Imaging and Communications in Medicine) standard integration for seamless hospital workflow',
-                        'Real-time 3D reconstruction algorithms converting 2D medical images into interactive 3D models'
-                    ],
-                    applications: [
-                        'Mammography screening for early breast cancer detection with 99% sensitivity rates',
-                        'Diabetic retinopathy screening preventing blindness in diabetic patients worldwide',
-                        'Intraoperative surgical guidance for neurosurgery and cardiac procedures',
-                        'Digital pathology for automated cancer cell identification and grading',
-                        'Emergency department triage systems prioritizing critical cases based on imaging analysis'
-                    ],
-                    conclusion: 'Computer vision in healthcare represents a paradigm shift from reactive to predictive medicine. By augmenting human expertise with AI capabilities, we\'re not replacing healthcare professionals but empowering them to provide more accurate, efficient, and accessible care. The future promises even greater integration, with AI becoming an indispensable partner in the fight against disease.',
-                    tags: ['Computer Vision', 'Healthcare AI', 'Medical Technology', 'Deep Learning', 'Digital Health']
-                },
-                'chatbots-guide': {
-                    title: 'Building Intelligent Chatbots: A Complete Guide',
-                    date: 'Dec 5, 2024',
-                    readTime: '15 min read',
-                    author: 'Emily Watson',
-                    icon: 'fas fa-comments',
-                    iconBg: 'bg-gradient-to-r from-orange-500 to-red-600',
-                    intro: 'Creating conversational AI that truly understands and engages users requires more than just programming skills. It demands a deep understanding of natural language processing, user psychology, conversation design, and the delicate balance between automation and human-like interaction. This comprehensive guide walks you through building chatbots that deliver exceptional user experiences.',
-                    keyPoints: [
-                        'Context-aware responses using advanced transformer models like GPT-4 and Claude for nuanced understanding',
-                        'Multi-turn conversation management with persistent memory and conversation state tracking',
-                        'Real-time sentiment analysis and emotional intelligence for empathetic responses',
-                        'Seamless integration with CRM systems, databases, and third-party APIs for comprehensive functionality',
-                        'Continuous learning pipelines that improve performance through user interaction analysis'
-                    ],
-                    mainContent: [
-                        'The evolution of chatbot technology has been remarkable. What began as simple rule-based systems responding to keywords has transformed into sophisticated AI agents capable of understanding context, maintaining conversation history, and providing personalized, human-like interactions. Modern chatbots leverage large language models, advanced NLP techniques, and machine learning to create truly intelligent conversational experiences.',
-                        'The foundation of effective chatbot development lies in understanding user intent and conversation flow. This requires sophisticated natural language understanding (NLU) models that can parse not just what users say, but what they mean, including implied context, emotional undertones, and unstated needs. Intent recognition, entity extraction, and dialogue management work together to create coherent, helpful interactions.',
-                        'Training data quality and conversation design are absolutely critical. A chatbot is only as intelligent as the data it learns from and the conversations it\'s designed to handle. This involves careful curation of training datasets, extensive testing with real users, and continuous refinement based on performance metrics and user feedback. The best chatbots feel natural and helpful, never frustrating or robotic.',
-                        'Integration capabilities separate good chatbots from great ones. Modern conversational AI must seamlessly connect with existing business systems, access real-time data, and perform actions on behalf of users. This includes CRM integration, database queries, API calls, and even complex workflow automation, all while maintaining conversation context and user experience quality.'
-                    ],
-                    technical: [
-                        'Large Language Models (LLMs) including GPT-4, Claude, and PaLM for advanced language understanding and generation',
-                        'Rasa Open Source framework for building contextual AI assistants with custom NLU pipelines',
-                        'Dialogflow CX and Microsoft Bot Framework for enterprise-grade conversation management',
-                        'WebSocket and Server-Sent Events for real-time bidirectional communication',
-                        'Vector databases like Pinecone and Weaviate for semantic search and conversation memory'
-                    ],
-                    applications: [
-                        'Intelligent customer service automation handling complex queries and escalations',
-                        'Sales lead qualification and nurturing with personalized product recommendations',
-                        'Internal IT helpdesk providing instant technical support and ticket routing',
-                        'Educational tutoring systems offering personalized learning experiences',
-                        'Mental health support chatbots providing 24/7 emotional assistance and crisis intervention'
-                    ],
-                    conclusion: 'Building intelligent chatbots is both an art and a science that requires technical expertise, design thinking, and deep empathy for user needs. The most successful implementations combine cutting-edge NLP technology with thoughtful conversation design, robust integration capabilities, and continuous optimization based on real-world usage. As AI technology continues to advance, chatbots will become even more sophisticated, eventually becoming indistinguishable from human conversation partners.',
-                    tags: ['NLP', 'Chatbots', 'Conversational AI', 'Customer Service', 'Automation', 'Machine Learning']
-                },
-                'ai-ethics': {
-                    title: 'AI Ethics: Building Responsible AI Systems',
-                    date: 'December 3, 2024',
-                    readTime: '11 min read',
-                    author: 'Dr. James Liu',
-                    icon: 'fas fa-shield-alt',
-                    iconBg: 'bg-gradient-to-r from-cyan-500 to-blue-600',
-                    intro: 'As AI systems become more powerful and pervasive, ensuring they are developed and deployed ethically is not just important—it\'s essential for the future of technology and society.',
-                    keyPoints: [
-                        'Bias detection and mitigation in AI models',
-                        'Transparency and explainability requirements',
-                        'Privacy-preserving machine learning techniques',
-                        'Fairness metrics and evaluation frameworks',
-                        'Regulatory compliance and governance structures'
-                    ],
-                    mainContent: [
-                        'AI ethics is no longer a theoretical concern—it\'s a practical necessity. Companies deploying AI systems must consider the ethical implications of their technology from day one.',
-                        'Bias in AI systems can perpetuate and amplify societal inequalities. Detecting and mitigating these biases requires careful attention to training data, model architecture, and evaluation metrics.',
-                        'Transparency is crucial for building trust. Users have a right to understand how AI systems make decisions that affect them, especially in high-stakes domains like healthcare and criminal justice.',
-                        'Privacy concerns are paramount. As AI systems process vast amounts of personal data, protecting individual privacy while maintaining model performance is a critical challenge.'
-                    ],
-                    technical: [
-                        'Fairness-aware machine learning algorithms',
-                        'Differential privacy techniques',
-                        'Model interpretability tools like LIME and SHAP',
-                        'Adversarial testing for robustness',
-                        'Audit trails and decision logging systems'
-                    ],
-                    applications: [
-                        'Hiring and recruitment systems',
-                        'Credit scoring and lending decisions',
-                        'Criminal justice risk assessment',
-                        'Healthcare treatment recommendations',
-                        'Content moderation platforms'
-                    ],
-                    conclusion: 'Building ethical AI is not a destination but a journey. It requires ongoing commitment, diverse perspectives, and a willingness to prioritize human values alongside technological advancement.',
-                    tags: ['AI Ethics', 'Responsible AI', 'Fairness', 'Privacy', 'Governance']
-                },
-                'rpa-vs-ai': {
-                    title: 'RPA vs AI: Choosing the Right Automation Strategy',
-                    date: 'December 1, 2024',
-                    readTime: '9 min read',
-                    author: 'Alex Thompson',
-                    icon: 'fas fa-cogs',
-                    iconBg: 'bg-gradient-to-r from-indigo-500 to-purple-600',
-                    intro: 'Understanding the differences between Robotic Process Automation (RPA) and Artificial Intelligence is crucial for organizations looking to automate their operations effectively.',
-                    keyPoints: [
-                        'RPA for rule-based, repetitive tasks',
-                        'AI for complex decision-making and pattern recognition',
-                        'Hybrid approaches combining RPA and AI',
-                        'Cost-benefit analysis for different use cases',
-                        'Implementation timelines and resource requirements'
-                    ],
-                    mainContent: [
-                        'RPA and AI are often confused, but they serve different purposes. RPA excels at automating repetitive, rule-based tasks, while AI handles complex, cognitive functions.',
-                        'RPA is like a digital worker following a script. It\'s perfect for tasks like data entry, form filling, and system integration. Implementation is typically faster and requires less technical expertise.',
-                        'AI, on the other hand, can learn, adapt, and make decisions. It\'s ideal for tasks requiring judgment, pattern recognition, or dealing with unstructured data.',
-                        'The most powerful automation strategies often combine both technologies. RPA handles the routine work while AI manages exceptions and complex decisions.'
-                    ],
-                    technical: [
-                        'RPA tools: UiPath, Blue Prism, Automation Anywhere',
-                        'Process mining for automation discovery',
-                        'OCR integration for document processing',
-                        'API-based vs UI-based automation',
-                        'Orchestration platforms for hybrid solutions'
-                    ],
-                    applications: [
-                        'Invoice processing and accounts payable',
-                        'Customer onboarding workflows',
-                        'Data migration and system updates',
-                        'Report generation and distribution',
-                        'Compliance and audit processes'
-                    ],
-                    conclusion: 'The choice between RPA and AI isn\'t binary. Successful automation strategies leverage the strengths of both technologies, creating intelligent automation ecosystems that drive real business value.',
-                    tags: ['RPA', 'Process Automation', 'AI Strategy', 'Digital Transformation', 'Business Automation']
-                },
-                'green-ai': {
-                title: 'Green AI: Sustainable Machine Learning Practices',
-                date: 'November 28, 2024',
-                readTime: '8 min read',
-                author: 'Maria Garcia',
-                icon: 'fas fa-leaf',
-                background: 'from-teal-500 to-green-600',
-                tags: ['Sustainability', 'Green Tech', 'AI Ethics'],
-                intro: 'As AI adoption accelerates globally, the environmental impact of machine learning models has become a critical concern. This comprehensive guide explores sustainable practices for developing and deploying AI systems.',
-                keyInsights: [
-                    'Energy-efficient model architectures can reduce carbon footprint by up to 70%',
-                    'Federated learning minimizes data transfer and computational overhead',
-                    'Green AI practices can lead to cost savings of 40-60% in cloud computing'
-                ],
-                fullArticle: 'The rapid expansion of artificial intelligence has brought unprecedented capabilities to various industries, but it has also raised significant environmental concerns. Training large language models can consume as much energy as hundreds of homes use in a year. This article explores how organizations can adopt sustainable AI practices without compromising performance. We examine energy-efficient architectures, carbon-aware computing, and the role of renewable energy in AI infrastructure.',
-                technicalDetails: 'Implementation of green AI practices involves several key technical strategies: model pruning to reduce computational complexity, quantization techniques to minimize memory usage, and efficient data preprocessing pipelines. Edge computing reduces data transmission requirements, while federated learning enables distributed training without centralizing sensitive data.',
-                practicalApplications: 'Organizations can implement sustainable AI practices through carbon footprint monitoring tools, selecting cloud providers with renewable energy commitments, and optimizing model deployment strategies. Case studies show companies reducing AI-related emissions by 50% while maintaining model accuracy.',
-                conclusion: 'Green AI is not just an environmental imperative but also a business opportunity. Sustainable practices lead to cost reductions, improved efficiency, and enhanced corporate responsibility. The future of AI depends on our ability to balance innovation with environmental stewardship.'
-            },
-            'deep-learning-patterns': {
-                title: 'Deep Learning Architecture Design Patterns',
-                date: 'November 22, 2024',
+        AOS.init({ duration: 600, once: true, throttleDelay: 99, debounceDelay: 50, disable: window.innerWidth < 768 });
+        document.addEventListener('scroll', function() {}, { passive: true });
+        document.addEventListener('touchstart', function() {}, { passive: true });
+
+        // Blog Modal Data
+        const blogData = {
+            'featured-ai-agents': {
+                title: 'The Rise of AI Agents: From Assistants to Autonomous Systems',
+                date: 'March 1, 2026',
                 readTime: '12 min read',
-                author: 'Dr. Kevin Zhang',
-                icon: 'fas fa-network-wired',
-                background: 'from-yellow-500 to-orange-600',
-                tags: ['Neural Networks', 'Architecture', 'Deep Learning'],
-                intro: 'Designing effective neural network architectures requires understanding proven patterns and principles. This guide explores fundamental design patterns that have revolutionized deep learning.',
-                keyInsights: [
-                    'Residual connections solve the vanishing gradient problem in deep networks',
-                    'Attention mechanisms improve model performance by 25-40% in sequence tasks',
-                    'Modular design patterns enable scalable and maintainable architectures'
+                author: 'Manas Saxena',
+                icon: 'fas fa-robot',
+                iconBg: 'bg-gradient-to-r from-rose-500 to-pink-600',
+                intro: '2026 marks the inflection point for AI agents \u2014 autonomous systems that can reason, plan, and execute complex multi-step tasks. From coding assistants to enterprise workflow automation, AI agents are reshaping how we work and build software.',
+                keyPoints: [
+                    'AI agents can now autonomously plan, reason, and execute multi-step workflows',
+                    'Agentic AI frameworks like LangGraph, CrewAI, and AutoGen enable complex orchestration',
+                    'Enterprise adoption of AI agents is growing 300% year-over-year',
+                    'Tool-use and function-calling capabilities are the backbone of modern agents',
+                    'Safety and alignment remain critical challenges for autonomous AI systems'
                 ],
-                fullArticle: 'Neural network architecture design has evolved from simple perceptrons to complex, multi-layered systems capable of solving intricate problems. Understanding design patterns is crucial for building effective models. This article covers essential patterns including skip connections, attention mechanisms, encoder-decoder architectures, and modular design principles. We explore how these patterns address common challenges like vanishing gradients, information bottlenecks, and computational efficiency.',
-                technicalDetails: 'Key architectural patterns include: ResNet-style skip connections that enable training of very deep networks, transformer attention mechanisms for sequence modeling, U-Net architectures for dense prediction tasks, and MobileNet depthwise separable convolutions for efficient mobile deployment. Each pattern addresses specific computational and representational challenges.',
-                practicalApplications: 'These patterns find applications across domains: ResNets in computer vision, Transformers in natural language processing, U-Nets in medical imaging, and EfficientNets in resource-constrained environments. Understanding when and how to apply each pattern is crucial for successful model development.',
-                conclusion: 'Mastering architectural design patterns is essential for deep learning practitioners. These proven approaches provide a foundation for building robust, efficient, and scalable neural networks. As the field evolves, new patterns emerge, but the fundamental principles remain constant.'
+                mainContent: [
+                    'The evolution from chatbots to AI agents represents a paradigm shift in how we interact with artificial intelligence. While chatbots respond to queries, agents take initiative \u2014 they break down complex goals, create plans, use tools, and iterate until tasks are complete.',
+                    'Modern AI agents leverage large language models as their reasoning core, combined with tool-use capabilities that allow them to interact with external systems. This architecture enables agents to write and execute code, search the web, manage databases, and orchestrate complex workflows autonomously.',
+                    'Enterprise adoption is accelerating rapidly. Companies are deploying AI agents for customer support automation, code review and development, data analysis pipelines, and strategic planning. The key differentiator is that these agents can handle ambiguous, multi-step tasks that previously required human judgment.',
+                    'However, the rise of autonomous AI also brings significant challenges. Ensuring agent safety, preventing unauthorized actions, and maintaining human oversight are critical concerns that the industry is actively addressing through guardrails, sandboxing, and approval workflows.'
+                ],
+                technical: [
+                    'ReAct (Reasoning + Acting) framework for structured agent decision-making',
+                    'LangChain and LangGraph for building stateful, multi-step agent workflows',
+                    'Function calling APIs enabling LLMs to interact with external tools and services',
+                    'Memory systems using vector databases for long-term agent context retention',
+                    'Evaluation frameworks for measuring agent reliability and safety'
+                ],
+                applications: [
+                    'Autonomous software development with AI coding agents',
+                    'Customer service automation handling complex multi-turn resolutions',
+                    'Data analysis agents that query databases and generate insights autonomously',
+                    'DevOps agents managing infrastructure, deployments, and incident response',
+                    'Research agents that synthesize information from multiple sources'
+                ],
+                conclusion: 'AI agents represent the next major leap in artificial intelligence \u2014 moving from tools that respond to tools that act. As frameworks mature and safety measures improve, we will see agents become integral to every knowledge worker\'s workflow.',
+                tags: ['AI Agents', 'Agentic AI', 'Automation', 'LLMs', 'Enterprise AI']
             },
-            'edge-ai-iot': {
-                title: 'Edge AI: Bringing Intelligence to IoT Devices',
-                date: 'November 18, 2024',
+            'multimodal-ai': {
+                title: 'Multimodal AI: Beyond Text \u2014 Understanding Images, Audio & Video',
+                date: 'February 28, 2026',
                 readTime: '10 min read',
-                author: 'Lisa Park',
-                icon: 'fas fa-microchip',
-                background: 'from-red-500 to-pink-600',
-                tags: ['Edge Computing', 'IoT', 'Real-time AI'],
-                intro: 'Edge AI is transforming IoT by enabling real-time intelligence at the device level. This article explores the technologies, challenges, and opportunities in deploying AI at the edge.',
-                keyInsights: [
-                    'Edge AI reduces latency by 90% compared to cloud-based processing',
-                    'Local processing enhances privacy and reduces bandwidth costs',
-                    'Specialized edge chips enable AI inference with minimal power consumption'
+                author: 'Manas Saxena',
+                icon: 'fas fa-layer-group',
+                iconBg: 'bg-gradient-to-r from-rose-500 to-pink-600',
+                intro: 'Multimodal AI models can now process text, images, audio, and video simultaneously, enabling richer understanding and more natural human-AI interaction than ever before.',
+                keyPoints: [
+                    'GPT-5, Gemini 2.0, and Claude 4 natively process multiple data modalities',
+                    'Vision-language models achieve human-level performance on visual reasoning tasks',
+                    'Audio understanding enables real-time transcription, translation, and sentiment analysis',
+                    'Video comprehension opens new possibilities for content analysis and generation',
+                    'Multimodal reasoning is key to building more generalizable AI systems'
                 ],
-                fullArticle: 'The convergence of AI and IoT has created unprecedented opportunities for intelligent, responsive systems. Edge AI brings machine learning capabilities directly to IoT devices, enabling real-time decision-making without relying on cloud connectivity. This paradigm shift addresses critical challenges including latency, privacy, bandwidth limitations, and reliability. We examine the hardware innovations, software optimizations, and deployment strategies that make edge AI possible.',
-                technicalDetails: 'Edge AI implementation requires specialized hardware like neural processing units (NPUs), optimized software frameworks such as TensorFlow Lite and ONNX Runtime, and efficient model compression techniques including quantization and pruning. Power management, thermal considerations, and memory constraints are critical design factors.',
-                practicalApplications: 'Edge AI powers smart cameras with real-time object detection, industrial sensors with predictive maintenance capabilities, autonomous vehicles with instant decision-making, and smart home devices with voice recognition. Each application requires careful balance between performance, power consumption, and cost.',
-                conclusion: 'Edge AI represents the future of intelligent IoT systems. By bringing AI capabilities to the edge, we enable more responsive, private, and efficient applications. As hardware continues to improve and software becomes more optimized, edge AI will become increasingly prevalent across industries.'
+                mainContent: [
+                    'The convergence of vision, language, and audio understanding in a single model represents one of the most significant advances in AI. Multimodal models don\'t just process different data types separately \u2014 they reason across modalities, understanding how images relate to text and how audio complements visual information.',
+                    'In enterprise applications, multimodal AI is transforming document processing, quality inspection, customer interaction analysis, and content creation. A single model can now read a technical drawing, understand the accompanying specifications, and generate a detailed report.',
+                    'The technical breakthroughs enabling multimodal AI include unified embedding spaces, cross-attention mechanisms, and large-scale multimodal pretraining on diverse datasets. These advances allow models to develop rich, cross-modal representations.',
+                    'Looking ahead, multimodal AI will become the default paradigm for AI interaction. Systems that can see, hear, read, and reason simultaneously will power the next generation of intelligent applications.'
+                ],
+                technical: [
+                    'Vision Transformers (ViT) and CLIP for visual understanding',
+                    'Whisper and USM for universal speech recognition',
+                    'Cross-attention mechanisms for fusing information across modalities',
+                    'Contrastive learning for aligning visual and textual representations',
+                    'Efficient multimodal architectures for edge deployment'
+                ],
+                applications: [
+                    'Intelligent document processing combining OCR, layout analysis, and NLU',
+                    'Medical imaging with clinical note integration for comprehensive diagnosis',
+                    'Video surveillance with real-time event detection and summarization',
+                    'Accessibility tools providing audio descriptions and sign language translation',
+                    'Creative tools for generating images, music, and video from text prompts'
+                ],
+                conclusion: 'Multimodal AI is the bridge between narrow AI and more general intelligence. By processing the world as humans do \u2014 through multiple senses simultaneously \u2014 these models unlock capabilities that were previously impossible.',
+                tags: ['Multimodal AI', 'Computer Vision', 'NLP', 'Audio AI', 'GPT-5']
             },
-            'multilingual-ai': {
-                title: 'Multilingual AI: Breaking Language Barriers',
-                date: 'November 15, 2024',
+            'data-lakehouse': {
+                title: 'Data Lakehouse Architecture: Unifying Analytics at Scale',
+                date: 'February 25, 2026',
                 readTime: '9 min read',
-                author: 'Dr. Aisha Patel',
-                icon: 'fas fa-language',
-                background: 'from-emerald-500 to-teal-600',
-                tags: ['NLP', 'Multilingual', 'Global AI'],
-                intro: 'Modern NLP models are breaking down language barriers, enabling seamless communication across cultures. This article explores the latest advances in multilingual AI and their global impact.',
-                keyInsights: [
-                    'Multilingual models can handle 100+ languages with single architecture',
-                    'Cross-lingual transfer learning reduces training data requirements by 80%',
-                    'Real-time translation accuracy has improved to 95% for major language pairs'
+                author: 'Keshav Sharma',
+                icon: 'fas fa-database',
+                iconBg: 'bg-gradient-to-r from-gray-600 to-gray-700',
+                intro: 'The data lakehouse paradigm combines the flexibility of data lakes with the performance and governance of data warehouses, creating a unified platform for all analytics and AI workloads.',
+                keyPoints: [
+                    'Lakehouse architecture eliminates the need for separate data lakes and warehouses',
+                    'Open table formats like Delta Lake, Iceberg, and Hudi enable ACID transactions on object storage',
+                    'Query performance rivals traditional warehouses with optimizations like Z-ordering and data skipping',
+                    'AI/ML workloads run directly on lakehouse data without ETL to separate systems',
+                    'Cost savings of 50-70% compared to maintaining dual lake/warehouse architectures'
                 ],
-                fullArticle: 'Language diversity has long been a barrier to global communication and information access. Multilingual AI is changing this landscape by enabling systems that understand and generate text in multiple languages simultaneously. Recent breakthroughs in transformer architectures, cross-lingual embeddings, and zero-shot learning have made it possible to build models that work across hundreds of languages with minimal language-specific training data.',
-                technicalDetails: 'Multilingual AI leverages shared representations across languages, using techniques like multilingual BERT, XLM-R, and mT5. Cross-lingual alignment methods, language-agnostic tokenization, and transfer learning enable models to generalize across linguistic boundaries. Attention mechanisms help models focus on relevant cross-lingual patterns.',
-                practicalApplications: 'Applications include real-time translation services, multilingual chatbots, cross-lingual information retrieval, and global content moderation. Companies use multilingual AI for customer support, international marketing, and breaking into new markets without extensive localization efforts.',
-                conclusion: 'Multilingual AI is democratizing access to information and enabling global communication at unprecedented scale. As these technologies continue to improve, we move closer to a world where language is no longer a barrier to human connection and knowledge sharing.'
+                mainContent: [
+                    'For decades, enterprises maintained separate data lakes for raw data storage and data warehouses for structured analytics. This dual architecture created data silos, increased costs, and introduced latency from constant ETL processes.',
+                    'The lakehouse architecture solves these problems by bringing warehouse-like capabilities \u2014 ACID transactions, schema enforcement, and query optimization \u2014 directly to data lake storage. Technologies like Delta Lake, Apache Iceberg, and Apache Hudi make this possible.',
+                    'For AI and machine learning teams, the lakehouse is transformative. Models can be trained directly on production data without expensive data movement. Feature stores, model registries, and experiment tracking integrate seamlessly with the lakehouse.',
+                    'Major cloud providers and data platforms have embraced the lakehouse paradigm, making it accessible to organizations of all sizes.'
+                ],
+                technical: [
+                    'Delta Lake for ACID transactions and time-travel on cloud object storage',
+                    'Apache Iceberg for table format standardization and hidden partitioning',
+                    'Photon and Velox engines for high-performance SQL on lakehouse data',
+                    'Unity Catalog for unified governance across all data and AI assets',
+                    'Liquid clustering for automatic data layout optimization'
+                ],
+                applications: [
+                    'Real-time analytics dashboards powered by streaming lakehouse ingestion',
+                    'ML feature engineering on production data without ETL overhead',
+                    'Regulatory compliance with full data lineage and audit trails',
+                    'Cross-cloud data sharing using open table formats',
+                    'Cost-optimized data archival with intelligent tiering'
+                ],
+                conclusion: 'The data lakehouse is not just an architectural pattern \u2014 it\'s the foundation for modern data-driven organizations. By unifying analytics, AI, and governance on a single platform, enterprises can move faster while maintaining control.',
+                tags: ['Big Data', 'Data Lakehouse', 'Delta Lake', 'Analytics', 'Data Engineering']
+            },
+            'enterprise-rag': {
+                title: 'Enterprise RAG: Building Production-Ready AI Knowledge Systems',
+                date: 'February 22, 2026',
+                readTime: '11 min read',
+                author: 'Dr. Ananya Patel',
+                icon: 'fas fa-wand-magic-sparkles',
+                iconBg: 'bg-gradient-to-r from-purple-500 to-pink-600',
+                intro: 'Retrieval-Augmented Generation (RAG) has become the go-to architecture for building AI systems that can answer questions using enterprise knowledge bases, documents, and databases.',
+                keyPoints: [
+                    'RAG combines retrieval from knowledge bases with LLM generation for accurate, grounded responses',
+                    'Advanced chunking strategies dramatically impact answer quality and relevance',
+                    'Hybrid search combining dense vectors and sparse retrieval outperforms either alone',
+                    'Evaluation frameworks like RAGAS enable systematic quality measurement',
+                    'Production RAG requires robust handling of edge cases, hallucinations, and latency'
+                ],
+                mainContent: [
+                    'RAG has emerged as the most practical approach for making LLMs useful with enterprise data. Instead of fine-tuning models on proprietary data \u2014 which is expensive and creates stale knowledge \u2014 RAG retrieves relevant context at query time and feeds it to the LLM.',
+                    'Building production-quality RAG systems is far more complex than demos suggest. Document ingestion pipelines must handle diverse formats, chunking strategies must preserve semantic meaning, and retrieval must balance precision with recall.',
+                    'Vector databases like Pinecone, Weaviate, and Qdrant provide the retrieval backbone, but the real challenge lies in embedding quality, reranking strategies, and prompt engineering that guides the LLM to use retrieved context effectively.',
+                    'Enterprise RAG also requires robust guardrails: citation tracking to verify claims, confidence scoring to flag uncertain answers, and fallback mechanisms when retrieval fails.'
+                ],
+                technical: [
+                    'Sentence transformers and embedding models for semantic representation',
+                    'Vector databases with hybrid search (dense + sparse retrieval)',
+                    'Advanced chunking: semantic chunking, parent-child, and sliding window strategies',
+                    'Cross-encoder reranking for improved retrieval precision',
+                    'RAGAS framework for automated RAG evaluation and quality metrics'
+                ],
+                applications: [
+                    'Internal knowledge bases for employee self-service and onboarding',
+                    'Customer support chatbots grounded in product documentation',
+                    'Legal document analysis and contract review systems',
+                    'Medical literature review and clinical decision support',
+                    'Financial research assistants with real-time market data integration'
+                ],
+                conclusion: 'Enterprise RAG is the bridge between powerful language models and organizational knowledge. Success requires careful attention to data quality, retrieval strategy, and evaluation \u2014 but the payoff is AI that truly understands your business.',
+                tags: ['RAG', 'Generative AI', 'Vector Databases', 'Enterprise AI', 'LLMs']
+            },
+            'autonomous-db': {
+                title: 'Self-Healing Databases: AI-Driven Query Optimization',
+                date: 'February 18, 2026',
+                readTime: '8 min read',
+                author: 'Raj Kumar',
+                icon: 'fas fa-server',
+                iconBg: 'bg-gradient-to-r from-emerald-500 to-teal-600',
+                intro: 'Autonomous databases use machine learning to automatically index, optimize queries, and tune performance \u2014 reducing the need for manual DBA intervention while improving throughput.',
+                keyPoints: [
+                    'ML-driven query optimizers outperform rule-based optimizers by 40-60%',
+                    'Automatic indexing reduces query latency without manual analysis',
+                    'Self-healing capabilities detect and resolve performance issues proactively',
+                    'Workload prediction enables proactive resource scaling',
+                    'DBA productivity increases 5x with AI-assisted database management'
+                ],
+                mainContent: [
+                    'Traditional database administration relies heavily on expert DBAs manually tuning queries, creating indexes, and monitoring performance. Autonomous databases flip this model by using AI to handle these tasks automatically.',
+                    'AI-driven query optimizers learn from historical query patterns to generate better execution plans. Unlike rule-based optimizers, these systems adapt to changing data distributions and workload patterns in real-time.',
+                    'Self-healing capabilities go beyond optimization. These systems detect anomalies like slow queries, resource contention, and data skew, then automatically apply fixes \u2014 from index adjustments to configuration changes.',
+                    'The result is databases that get faster over time, require less manual intervention, and provide more consistent performance under varying workloads.'
+                ],
+                technical: [
+                    'Learned query optimizers using reinforcement learning for plan selection',
+                    'Automatic index recommendation using workload analysis and cost modeling',
+                    'Anomaly detection for identifying performance regressions and bottlenecks',
+                    'Predictive autoscaling based on time-series workload forecasting',
+                    'AI-powered query rewriting for semantic optimization'
+                ],
+                applications: [
+                    'OLTP databases with mixed workload patterns and varying query complexity',
+                    'Real-time analytics on high-velocity data streams',
+                    'Multi-tenant SaaS platforms requiring consistent per-tenant performance',
+                    'Legacy database migration with automatic performance parity',
+                    'Cloud database cost optimization through intelligent resource management'
+                ],
+                conclusion: 'Autonomous databases represent the future of data management. By embedding AI into the database engine itself, we free engineers to focus on building applications rather than tuning infrastructure.',
+                tags: ['AutoDB', 'Database', 'Query Optimization', 'AI Infrastructure', 'MLOps']
+            },
+            'ai-coding': {
+                title: 'AI Coding Assistants: Copilot, Cursor & The Future of Development',
+                date: 'February 15, 2026',
+                readTime: '9 min read',
+                author: 'Manas Saxena',
+                icon: 'fas fa-code',
+                iconBg: 'bg-gradient-to-r from-blue-500 to-cyan-600',
+                intro: 'AI coding assistants have evolved from simple autocomplete to full development partners. Here\'s how they compare and what the future holds for AI-augmented software development.',
+                keyPoints: [
+                    'GitHub Copilot, Cursor, and similar tools now handle complex multi-file edits',
+                    'Context-aware suggestions using full repository understanding boost productivity 2-5x',
+                    'AI agents can now debug, refactor, and write tests autonomously',
+                    'Natural language to code translation accuracy exceeds 90% for common patterns',
+                    'The role of developers is shifting from writing code to directing AI agents'
+                ],
+                mainContent: [
+                    'The AI coding assistant landscape has exploded. What started with GitHub Copilot\'s inline suggestions has evolved into full-fledged development environments where AI writes, reviews, and debugs code alongside developers.',
+                    'Modern tools like Cursor integrate LLMs directly into the IDE experience, providing context-aware assistance that understands the entire codebase. This enables features like intelligent refactoring, automated test generation, and codebase-wide search and replace.',
+                    'The productivity gains are substantial and well-documented. Studies show developers using AI assistants complete tasks 30-50% faster, with some reporting up to 10x improvements on boilerplate-heavy tasks.',
+                    'Looking ahead, AI coding tools are evolving toward full agentic capabilities \u2014 where developers describe what they want in natural language and AI agents handle the implementation, testing, and deployment.'
+                ],
+                technical: [
+                    'Large Language Models fine-tuned on code (CodeLlama, StarCoder, GPT-4)',
+                    'Repository-level context using embedding-based code search',
+                    'Tree-sitter and LSP integration for syntax-aware code generation',
+                    'Iterative refinement loops with compiler feedback for error correction',
+                    'Sandboxed execution environments for AI-generated code testing'
+                ],
+                applications: [
+                    'Rapid prototyping and MVP development with AI-generated scaffolding',
+                    'Legacy code modernization with automated refactoring and migration',
+                    'Automated code review and security vulnerability detection',
+                    'Documentation generation from code with natural language explanations',
+                    'Cross-language translation for codebase migration projects'
+                ],
+                conclusion: 'AI coding assistants are not replacing developers \u2014 they\'re amplifying them. The most effective teams combine human creativity and judgment with AI speed and consistency to build better software faster.',
+                tags: ['Dev Tools', 'AI Coding', 'GitHub Copilot', 'Cursor', 'Software Engineering']
+            },
+            'edge-ai': {
+                title: 'Edge AI: Running LLMs on Local Devices & IoT',
+                date: 'February 12, 2026',
+                readTime: '8 min read',
+                author: 'Vikram Nair',
+                icon: 'fas fa-microchip',
+                iconBg: 'bg-gradient-to-r from-orange-500 to-red-600',
+                intro: 'Edge AI enables running sophisticated AI models directly on local devices, eliminating cloud dependency while providing privacy, low latency, and offline capabilities.',
+                keyPoints: [
+                    'Quantized LLMs (4-bit, 2-bit) can run on smartphones and edge devices',
+                    'On-device inference provides sub-10ms latency vs 200ms+ for cloud APIs',
+                    'Privacy-sensitive applications benefit from data never leaving the device',
+                    'Specialized AI chips (NPUs) in consumer devices enable real-time inference',
+                    'Hybrid edge-cloud architectures balance capability with efficiency'
+                ],
+                mainContent: [
+                    'The cloud-centric AI paradigm is being challenged by edge AI, which brings inference capabilities directly to end-user devices. Advances in model compression, quantization, and specialized hardware make it possible to run surprisingly capable models on phones, tablets, and IoT sensors.',
+                    'Privacy is a major driver of edge AI adoption. In healthcare, finance, and government applications, sensitive data cannot leave the device. Edge AI enables powerful AI capabilities while keeping data local.',
+                    'Latency-sensitive applications like autonomous vehicles, industrial automation, and AR/VR require response times measured in milliseconds, making cloud round-trips impractical.',
+                    'The ecosystem is maturing rapidly with frameworks like TensorFlow Lite, ONNX Runtime, and Apple Core ML making edge deployment increasingly accessible to developers.'
+                ],
+                technical: [
+                    'Model quantization (INT8, INT4) for reduced memory and compute requirements',
+                    'Knowledge distillation for creating compact student models from large teachers',
+                    'Neural Processing Units (NPUs) in Apple Silicon, Qualcomm, and Google Tensor chips',
+                    'TensorFlow Lite and ONNX Runtime for cross-platform edge deployment',
+                    'Federated learning for improving models without centralizing data'
+                ],
+                applications: [
+                    'On-device voice assistants operating without internet connectivity',
+                    'Real-time object detection for smart cameras and security systems',
+                    'Predictive maintenance sensors in industrial IoT environments',
+                    'Health monitoring wearables with on-device anomaly detection',
+                    'Offline translation and transcription for travelers and field workers'
+                ],
+                conclusion: 'Edge AI democratizes intelligent computing by bringing AI capabilities to the billions of devices at the network edge. As models get smaller and hardware gets more powerful, the edge will become the primary deployment target for many AI applications.',
+                tags: ['Edge AI', 'IoT', 'Model Compression', 'On-Device AI', 'NPU']
             },
             'ai-security': {
-                title: 'AI Security: Protecting Models from Adversarial Attacks',
-                date: 'November 12, 2024',
-                readTime: '11 min read',
-                author: 'Mark Johnson',
-                icon: 'fas fa-lock',
-                background: 'from-violet-500 to-purple-600',
-                tags: ['Security', 'Adversarial ML', 'AI Safety'],
-                intro: 'As AI systems become more prevalent, securing them against adversarial attacks is crucial. This comprehensive guide covers the latest threats and defense strategies.',
-                keyInsights: [
-                    'Adversarial attacks can fool AI models with 99% success rate using imperceptible changes',
-                    'Robust training techniques can improve model resilience by 60-80%',
-                    'AI security requires both technical and operational safeguards'
-                ],
-                fullArticle: 'The increasing deployment of AI systems in critical applications has made security a paramount concern. Adversarial attacks can manipulate AI models by introducing carefully crafted inputs that cause misclassification or unexpected behavior. This article explores the landscape of AI security threats, from evasion attacks to data poisoning, and presents comprehensive defense strategies including adversarial training, input validation, and monitoring systems.',
-                technicalDetails: 'Defense mechanisms include adversarial training with PGD and FGSM attacks, certified defenses using randomized smoothing, input preprocessing techniques, and ensemble methods. Detection systems use statistical analysis, gradient-based methods, and anomaly detection to identify potential attacks in real-time.',
-                practicalApplications: 'AI security is critical in autonomous vehicles, medical diagnosis systems, financial fraud detection, and cybersecurity applications. Organizations implement multi-layered security approaches including model hardening, runtime monitoring, and incident response procedures.',
-                conclusion: 'AI security is an ongoing challenge that requires continuous vigilance and adaptation. As attack methods evolve, so must our defense strategies. Building secure AI systems requires collaboration between security experts, ML engineers, and domain specialists.'
-            },
-            'feature-engineering': {
-                title: 'Feature Engineering for Machine Learning Success',
-                date: 'November 8, 2024',
+                title: 'Securing AI Systems: Prompt Injection & Model Safety',
+                date: 'February 8, 2026',
                 readTime: '10 min read',
-                author: 'Dr. Rachel Kim',
-                icon: 'fas fa-database',
-                background: 'from-slate-500 to-gray-600',
-                tags: ['Data Science', 'Feature Engineering', 'ML Pipeline'],
-                intro: 'Feature engineering remains one of the most impactful aspects of machine learning. This guide explores advanced techniques that can dramatically improve model performance.',
-                keyInsights: [
-                    'Good feature engineering can improve model performance by 20-50%',
-                    'Automated feature selection reduces dimensionality while maintaining accuracy',
-                    'Domain expertise is crucial for creating meaningful features'
+                author: 'Dr. Sarah Chen',
+                icon: 'fas fa-shield-halved',
+                iconBg: 'bg-gradient-to-r from-red-500 to-rose-600',
+                intro: 'As AI systems become more prevalent in critical applications, defending against adversarial attacks, prompt injection, and building robust guardrails has become essential for production deployments.',
+                keyPoints: [
+                    'Prompt injection attacks can bypass AI safety measures and extract sensitive data',
+                    'Multi-layered defense strategies reduce attack success rates by 95%+',
+                    'Red teaming and automated testing are essential for identifying vulnerabilities',
+                    'AI guardrails must balance safety with usability to avoid over-blocking',
+                    'Regulatory frameworks are mandating AI security assessments for high-risk applications'
                 ],
-                fullArticle: 'Feature engineering is often the difference between mediocre and exceptional machine learning models. While automated ML tools have advanced significantly, the art and science of crafting meaningful features remains crucial. This article covers advanced feature engineering techniques including polynomial features, interaction terms, temporal features, and domain-specific transformations. We explore both manual and automated approaches to feature creation and selection.',
-                technicalDetails: 'Advanced techniques include target encoding for categorical variables, polynomial and interaction features, time-based features like seasonality and trends, text features using TF-IDF and embeddings, and image features through convolutional layers. Feature selection methods include univariate selection, recursive feature elimination, and LASSO regularization.',
-                practicalApplications: 'Feature engineering applications span domains: financial modeling with risk indicators, healthcare with biomarker combinations, e-commerce with user behavior patterns, and manufacturing with sensor fusion techniques. Each domain requires specific expertise and creativity.',
-                conclusion: 'Feature engineering remains a critical skill in the machine learning toolkit. While automation helps, human insight and domain knowledge are irreplaceable for creating truly impactful features. The best models combine automated techniques with expert-crafted features.'
+                mainContent: [
+                    'The attack surface of AI systems is fundamentally different from traditional software. Prompt injection, jailbreaking, data extraction, and model manipulation represent new threat categories that security teams must address.',
+                    'Prompt injection \u2014 where malicious instructions are embedded in user inputs or retrieved documents \u2014 remains the most common attack vector. Defense requires input sanitization, output filtering, and architectural patterns that separate instructions from data.',
+                    'Red teaming has emerged as a critical practice for AI security. Organizations conduct structured adversarial testing to identify vulnerabilities before deployment, using both human red teams and automated attack frameworks.',
+                    'The regulatory landscape is evolving rapidly, with the EU AI Act and NIST AI RMF establishing requirements for AI risk assessment, security testing, and incident reporting.'
+                ],
+                technical: [
+                    'Input validation and sanitization pipelines for LLM applications',
+                    'Constitutional AI and RLHF for aligning model behavior with safety policies',
+                    'Canary tokens and honeypots for detecting prompt injection attempts',
+                    'Output filtering using secondary classifier models for content safety',
+                    'Sandboxed execution environments for AI-generated code and actions'
+                ],
+                applications: [
+                    'Financial services AI systems with strict compliance requirements',
+                    'Healthcare AI requiring patient data protection and HIPAA compliance',
+                    'Government AI applications with classified information handling',
+                    'Customer-facing chatbots resistant to manipulation and abuse',
+                    'Code generation tools with security vulnerability detection'
+                ],
+                conclusion: 'AI security is not optional \u2014 it\'s a prerequisite for responsible deployment. Organizations must adopt defense-in-depth strategies combining technical controls, process safeguards, and continuous monitoring to protect their AI systems.',
+                tags: ['AI Security', 'Prompt Injection', 'Red Teaming', 'Model Safety', 'Guardrails']
             },
-            'streaming-analytics': {
-                title: 'Real-time Analytics with Streaming AI',
-                date: 'November 5, 2024',
+            'mlops': {
+                title: 'MLOps 2.0: Model Versioning, A/B Testing & Continuous Learning',
+                date: 'February 5, 2026',
                 readTime: '9 min read',
-                author: 'Tom Wilson',
-                icon: 'fas fa-chart-pie',
-                background: 'from-amber-500 to-yellow-600',
-                tags: ['Analytics', 'Streaming', 'Real-time AI'],
-                intro: 'Streaming AI enables real-time analytics and decision-making at scale. This article explores the technologies and architectures that power modern streaming analytics systems.',
-                keyInsights: [
-                    'Streaming AI can process millions of events per second with sub-millisecond latency',
-                    'Real-time analytics improve business outcomes by 30-40% in time-sensitive applications',
-                    'Edge-to-cloud streaming architectures enable global-scale analytics'
+                author: 'Keshav Sharma',
+                icon: 'fas fa-cogs',
+                iconBg: 'bg-gradient-to-r from-indigo-500 to-purple-600',
+                intro: 'Modern MLOps practices have evolved beyond basic model deployment to encompass continuous learning, sophisticated A/B testing, and full lifecycle management of AI models in production.',
+                keyPoints: [
+                    'MLOps platforms now manage the full lifecycle from experimentation to retirement',
+                    'Shadow deployments and canary releases reduce the risk of model updates',
+                    'Feature stores ensure consistency between training and serving environments',
+                    'Automated retraining pipelines keep models current with evolving data',
+                    'Model monitoring detects data drift and performance degradation in real-time'
                 ],
-                fullArticle: 'The demand for real-time insights has driven the evolution of streaming analytics platforms that can process and analyze data as it arrives. Streaming AI combines the power of machine learning with high-throughput data processing to enable instant decision-making. This article explores the architecture patterns, technologies, and best practices for building robust streaming analytics systems that can handle massive scale while maintaining low latency.',
-                technicalDetails: 'Streaming architectures use technologies like Apache Kafka, Apache Flink, and Apache Storm for data ingestion and processing. Machine learning models are deployed using frameworks like MLflow and Kubeflow, with model serving platforms like TensorFlow Serving and Seldon Core enabling real-time inference.',
-                practicalApplications: 'Applications include fraud detection in financial transactions, real-time personalization in e-commerce, predictive maintenance in manufacturing, and dynamic pricing in ride-sharing. Each requires careful balance between accuracy, latency, and scalability.',
-                conclusion: 'Streaming AI represents the future of data-driven decision-making. As businesses become more competitive and customer expectations rise, the ability to act on insights in real-time becomes a critical differentiator. Success requires the right combination of technology, architecture, and operational practices.'
+                mainContent: [
+                    'MLOps has matured from a DevOps adaptation to a discipline in its own right. Modern MLOps encompasses experiment tracking, model registry, feature engineering, deployment automation, monitoring, and continuous improvement.',
+                    'Feature stores have become central to MLOps architecture. By providing a single source of truth for feature computation, they ensure consistency between training and serving while enabling feature reuse across teams.',
+                    'Model deployment has evolved beyond simple API serving. Production ML systems now use shadow deployments, A/B testing, multi-armed bandits, and canary releases to safely update models without disrupting service.',
+                    'Continuous learning \u2014 where models are automatically retrained on new data \u2014 is becoming standard practice. This requires robust data validation, automated testing, and rollback mechanisms.'
+                ],
+                technical: [
+                    'MLflow, Weights & Biases, and Neptune for experiment tracking and model registry',
+                    'Feast and Tecton for feature store management and serving',
+                    'Seldon Core and BentoML for model serving with advanced deployment strategies',
+                    'Great Expectations and Evidently for data validation and model monitoring',
+                    'Kubeflow Pipelines and Airflow for ML workflow orchestration'
+                ],
+                applications: [
+                    'Real-time recommendation systems requiring frequent model updates',
+                    'Fraud detection models adapting to evolving attack patterns',
+                    'NLP models keeping current with changing language and terminology',
+                    'Computer vision systems adapting to new environmental conditions',
+                    'Pricing models responding to market dynamics and competitor behavior'
+                ],
+                conclusion: 'MLOps 2.0 is about treating ML models as first-class production assets. The organizations that master continuous deployment, monitoring, and improvement of their models will have a decisive competitive advantage.',
+                tags: ['MLOps', 'Model Deployment', 'Feature Store', 'A/B Testing', 'ML Engineering']
+            },
+            'ai-governance': {
+                title: 'AI Governance: Compliance Frameworks & Responsible AI',
+                date: 'February 1, 2026',
+                readTime: '10 min read',
+                author: 'Dr. Ananya Patel',
+                icon: 'fas fa-balance-scale',
+                iconBg: 'bg-gradient-to-r from-cyan-500 to-blue-600',
+                intro: 'As AI regulation intensifies globally, organizations must implement robust governance frameworks that ensure compliance, fairness, and transparency in their AI systems.',
+                keyPoints: [
+                    'The EU AI Act classifies AI systems by risk level with specific compliance requirements',
+                    'NIST AI Risk Management Framework provides voluntary but influential guidelines',
+                    'Bias detection and mitigation must be continuous, not one-time processes',
+                    'Explainability requirements vary by use case and regulatory jurisdiction',
+                    'AI governance boards are becoming standard in enterprise organizations'
+                ],
+                mainContent: [
+                    'AI governance is no longer optional. With the EU AI Act entering enforcement, organizations deploying AI in European markets face mandatory compliance requirements including risk assessments, transparency documentation, and human oversight mechanisms.',
+                    'The NIST AI RMF provides a complementary framework focused on identifying, assessing, and mitigating AI risks. While voluntary, it\'s becoming the de facto standard for AI governance in the US and is referenced by many industry-specific regulators.',
+                    'Bias and fairness in AI systems remain critical concerns. Governance frameworks require continuous monitoring for discriminatory outcomes, with documented processes for detection, investigation, and remediation.',
+                    'Building a culture of responsible AI requires more than compliance checklists. Organizations need AI ethics boards, clear accountability structures, and training programs that help teams identify and address ethical issues proactively.'
+                ],
+                technical: [
+                    'Algorithmic impact assessments for high-risk AI applications',
+                    'Fairness metrics (demographic parity, equalized odds) for bias detection',
+                    'Model cards and datasheets for comprehensive AI documentation',
+                    'Explainability tools (SHAP, LIME, attention visualization) for model transparency',
+                    'Audit logging and lineage tracking for regulatory compliance'
+                ],
+                applications: [
+                    'Financial services AI requiring fair lending and anti-discrimination compliance',
+                    'Healthcare AI with patient safety and informed consent requirements',
+                    'HR and recruitment AI subject to anti-bias employment regulations',
+                    'Government AI systems with transparency and accountability mandates',
+                    'Consumer-facing AI products with privacy and consent obligations'
+                ],
+                conclusion: 'AI governance is the foundation for sustainable AI adoption. Organizations that invest in robust governance frameworks now will be better positioned to innovate responsibly and maintain public trust as AI becomes more pervasive.',
+                tags: ['AI Governance', 'EU AI Act', 'NIST', 'Responsible AI', 'Compliance']
             }
         };
-            
+
+        function showBlogModal(articleId) {
             const data = blogData[articleId];
             if (!data) return;
-            
-            // Update modal content
+
             document.getElementById('blogModalTitle').textContent = data.title;
             document.getElementById('blogModalDate').textContent = data.date;
             document.getElementById('blogModalReadTime').textContent = data.readTime;
             document.getElementById('blogModalAuthor').textContent = data.author;
             document.getElementById('blogModalIconElement').className = data.icon + ' text-white text-2xl';
-            document.getElementById('blogModalIcon').className = 'w-16 h-16 rounded-xl flex items-center justify-center mr-4 ' + data.iconBg;
+            document.getElementById('blogModalIcon').className = 'w-14 h-14 flex items-center justify-center mr-4 ' + data.iconBg;
             document.getElementById('blogModalIntro').textContent = data.intro;
             document.getElementById('blogModalConclusion').textContent = data.conclusion;
-            
-            // Update key points
-            const keyPointsContainer = document.getElementById('blogModalKeyPoints');
-            keyPointsContainer.innerHTML = data.keyPoints.map(point => 
-                `<li class="flex items-start text-gray-700"><i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i><span>${point}</span></li>`
+
+            document.getElementById('blogModalKeyPoints').innerHTML = data.keyPoints.map(p =>
+                `<li class="flex items-start text-gray-700"><i class="fas fa-check-circle text-rose-500 mr-3 mt-1"></i><span>${p}</span></li>`
             ).join('');
-            
-            // Update main content
-            const mainContentContainer = document.getElementById('blogModalMainContent');
-            mainContentContainer.innerHTML = data.mainContent.map(paragraph => 
-                `<p>${paragraph}</p>`
+            document.getElementById('blogModalMainContent').innerHTML = data.mainContent.map(p =>
+                `<p>${p}</p>`
             ).join('');
-            
-            // Update technical details
-            const technicalContainer = document.getElementById('blogModalTechnical');
-            technicalContainer.innerHTML = data.technical.map(detail => 
-                `<li class="flex items-start text-gray-700"><i class="fas fa-code text-purple-500 mr-3 mt-1"></i><span>${detail}</span></li>`
+            document.getElementById('blogModalTechnical').innerHTML = data.technical.map(t =>
+                `<li class="flex items-start text-gray-700"><i class="fas fa-code text-purple-500 mr-3 mt-1"></i><span>${t}</span></li>`
             ).join('');
-            
-            // Update applications
-            const applicationsContainer = document.getElementById('blogModalApplications');
-            applicationsContainer.innerHTML = data.applications.map(app => 
-                `<li class="flex items-start text-gray-700"><i class="fas fa-rocket text-green-500 mr-3 mt-1"></i><span>${app}</span></li>`
+            document.getElementById('blogModalApplications').innerHTML = data.applications.map(a =>
+                `<li class="flex items-start text-gray-700"><i class="fas fa-rocket text-green-500 mr-3 mt-1"></i><span>${a}</span></li>`
             ).join('');
-            
-            // Update tags
-            const tagsContainer = document.getElementById('blogModalTags');
-            tagsContainer.innerHTML = data.tags.map(tag => 
-                `<span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">${tag}</span>`
+            document.getElementById('blogModalTags').innerHTML = data.tags.map(tag =>
+                `<span class="px-3 py-1 bg-rose-50 text-rose-700 text-sm">${tag}</span>`
             ).join('');
-            
-            // Show modal with animation
+
             const modal = document.getElementById('blogModal');
             const modalContent = document.getElementById('blogModalContent');
-            
             modal.classList.remove('hidden');
-            
-            // Animate modal in
-            gsap.to(modalContent, {
-                duration: 0.3,
-                scale: 1,
-                opacity: 1,
-                ease: "back.out(1.7)"
+            requestAnimationFrame(() => {
+                modalContent.style.transform = 'scale(1)';
+                modalContent.style.opacity = '1';
             });
         }
-        
-        // Close modal functionality
+
         function closeBlogModal() {
             const modal = document.getElementById('blogModal');
             const modalContent = document.getElementById('blogModalContent');
-            
-            gsap.to(modalContent, {
-                duration: 0.2,
-                scale: 0.95,
-                opacity: 0,
-                ease: "power2.in",
-                onComplete: () => {
-                    modal.classList.add('hidden');
-                }
-            });
+            modalContent.style.transform = 'scale(0.95)';
+            modalContent.style.opacity = '0';
+            setTimeout(() => { modal.classList.add('hidden'); }, 200);
         }
-        
-        // Share article functionality
+
         function shareArticle(platform) {
             const title = document.getElementById('blogModalTitle').textContent;
             const url = window.location.href;
-            
             let shareUrl = '';
-            switch(platform) {
-                case 'twitter':
-                    shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`;
-                    break;
-                case 'linkedin':
-                    shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
-                    break;
-                case 'facebook':
-                    shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
-                    break;
+            switch (platform) {
+                case 'twitter': shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`; break;
+                case 'linkedin': shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`; break;
+                case 'facebook': shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`; break;
             }
-            
-            if (shareUrl) {
-                window.open(shareUrl, '_blank', 'width=600,height=400');
-            }
+            if (shareUrl) window.open(shareUrl, '_blank', 'width=600,height=400');
         }
-        
-        
-        // Modal event listeners
+
         document.getElementById('closeBlogModal').addEventListener('click', closeBlogModal);
         document.getElementById('blogModalOverlay').addEventListener('click', closeBlogModal);
-        
-        // Close modal on Escape key
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                closeBlogModal();
-            }
-        });
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeBlogModal(); });
 
-        // Modern Mobile Menu Toggle Functions
+        // Mobile Menu
         function openModernMenu() {
             const menu = document.getElementById('modernMobileMenu');
             const backdrop = document.getElementById('modernBackdrop');
             const sidebar = document.getElementById('modernSidebar');
             const btn = document.getElementById('modernMobileMenuBtn');
             const lines = btn.querySelectorAll('.hamburger-line');
-            
             menu.classList.remove('pointer-events-none');
             backdrop.classList.add('bg-black/50', 'backdrop-blur-sm', 'pointer-events-auto');
             sidebar.classList.remove('translate-x-full');
-            
-            // Animate hamburger to X
             lines[0].style.transform = 'rotate(45deg) translate(6px, 6px)';
             lines[1].style.opacity = '0';
             lines[2].style.transform = 'rotate(-45deg) translate(6px, -6px)';
         }
-
         function closeModernMenu() {
             const menu = document.getElementById('modernMobileMenu');
             const backdrop = document.getElementById('modernBackdrop');
             const sidebar = document.getElementById('modernSidebar');
             const btn = document.getElementById('modernMobileMenuBtn');
             const lines = btn.querySelectorAll('.hamburger-line');
-            
             backdrop.classList.remove('bg-black/50', 'backdrop-blur-sm', 'pointer-events-auto');
             sidebar.classList.add('translate-x-full');
-            
-            // Reset hamburger lines
-            lines.forEach(line => {
-                line.style.transform = 'none';
-                line.style.opacity = '1';
-            });
-            
-            setTimeout(() => {
-                menu.classList.add('pointer-events-none');
-            }, 500);
+            lines.forEach(line => { line.style.transform = 'none'; line.style.opacity = '1'; });
+            setTimeout(() => { menu.classList.add('pointer-events-none'); }, 500);
         }
-
-        // Event Listeners for Modern Menu
         document.addEventListener('DOMContentLoaded', function() {
             const menuBtn = document.getElementById('modernMobileMenuBtn');
             const closeBtn = document.getElementById('modernCloseBtn');
             const backdrop = document.getElementById('modernBackdrop');
             const navLinks = document.querySelectorAll('#modernSidebar nav a');
-            
-            if (menuBtn) {
-                menuBtn.addEventListener('click', openModernMenu);
-            }
-            
-            if (closeBtn) {
-                closeBtn.addEventListener('click', closeModernMenu);
-            }
-            
-            if (backdrop) {
-                backdrop.addEventListener('click', closeModernMenu);
-            }
-            
-            // Close menu when navigation link is clicked
-            navLinks.forEach(link => {
-                link.addEventListener('click', closeModernMenu);
-            });
-            
-            // Close menu on Escape key for mobile menu
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape') {
-                    closeModernMenu();
-                }
-            });
+            if (menuBtn) menuBtn.addEventListener('click', openModernMenu);
+            if (closeBtn) closeBtn.addEventListener('click', closeModernMenu);
+            if (backdrop) backdrop.addEventListener('click', closeModernMenu);
+            navLinks.forEach(link => link.addEventListener('click', closeModernMenu));
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModernMenu(); });
         });
-
     </script>
 </body>
 </html>

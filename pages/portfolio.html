@@ -3,517 +3,350 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio | Saivyy Technologies</title>
-    <meta name="description" content="Explore our successful AI projects and case studies across various industries.">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="../saivyyweb.png">
-    <link rel="apple-touch-icon" href="../saivyyweb.png">
-    <meta name="theme-color" content="#1e40af">
-    
-    <!-- Tailwind CSS -->
+    <title>Portfolio - Saivyy Technologies | AI Case Studies</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- AOS Animation Library -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
-    <!-- GSAP -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    
-    <!-- Tailwind Config -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        'inter': ['Inter', 'sans-serif'],
-                        'playfair': ['Playfair Display', 'serif']
-                    },
-                    animation: {
-                        'float': 'float 6s ease-in-out infinite',
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'bounce-slow': 'bounce 3s infinite',
-                        'spin-slow': 'spin 8s linear infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-20px)' }
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
     <style>
-        .gradient-text {
-            background: linear-gradient(135deg, #1e40af, #3b82f6, #06b6d4);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .glass {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-        
-        .hero-pattern {
-            background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0);
-            background-size: 50px 50px;
-        }
-        
-        .portfolio-card {
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .portfolio-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
-        }
-        
-        .portfolio-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
-            transition: left 0.6s;
-        }
-        
-        .portfolio-card:hover::before {
-            left: 100%;
-        }
-        
-        .stats-counter {
-            transition: all 0.3s ease;
-        }
-        
-        .stats-counter:hover {
-            transform: translateY(-5px);
-        }
-        
-        @keyframes countUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .animate-count {
-            animation: countUp 0.6s ease-out;
-        }
+        * { font-family: 'DM Sans', sans-serif; }
+        h1, h2, h3, h4, h5 { font-family: 'Space Grotesk', sans-serif; }
+        html { scroll-behavior: smooth; }
+        .portfolio-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .portfolio-card:hover { transform: translateY(-4px); box-shadow: 0 10px 40px rgba(236,72,153,0.10); }
     </style>
 </head>
-<body class="font-inter text-gray-800 overflow-x-hidden">
-    <!-- Header -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-200/50 shadow-sm">
-        <div class="container mx-auto px-6 py-4">
-            <div class="flex items-center justify-between">
-                <!-- Logo -->
-                <div class="flex items-center space-x-3">
-                    <a href="../index.html" class="flex items-center space-x-3 group">
-                        <div class="relative">
-                            <img src="../saivvyMain.jpeg" alt="Saivyy Technologies" class="h-10 w-10 rounded-full shadow-md group-hover:shadow-lg transition-all duration-300 animate-float">
-                            <div class="absolute inset-0 rounded-full bg-gradient-to-r from-blue-400 to-indigo-400 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
-                        </div>
-                        <div>
-                            <span class="text-xl font-bold gradient-text font-playfair">Saivyy Technologies</span>
-                            <div class="text-xs text-blue-600 font-medium">AI Solutions</div>
-                        </div>
+<body class="bg-white text-gray-800 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="../index.html" class="flex items-center space-x-3 group">
+                    <div class="relative">
+                        <img src="../saivvyMain.jpeg" alt="Saivyy Technologies Logo" class="w-10 h-10 border-2 border-pink-100 shadow-sm">
+                    </div>
+                    <span class="text-xl font-bold text-gray-900 tracking-tight" style="font-family: 'Space Grotesk', sans-serif;">
+                        Saivyy<span class="text-rose-600">Tech</span>
+                    </span>
+                </a>
+                <div class="hidden md:flex items-center space-x-1">
+                    <a href="../index.html" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-rose-600 transition-colors duration-200">Home</a>
+                    <a href="about.html" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-rose-600 transition-colors duration-200">About</a>
+                    <a href="solutions.html" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-rose-600 transition-colors duration-200">Solutions</a>
+                    <a href="products.html" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-rose-600 transition-colors duration-200">Products</a>
+                    <a href="portfolio.html" class="px-4 py-2 text-sm font-medium text-rose-600 border-b-2 border-rose-600 transition-colors duration-200">Portfolio</a>
+                    <a href="blog.html" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-rose-600 transition-colors duration-200">Blog</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-3">
+                    <a href="../index.html#contact" class="px-5 py-2 bg-rose-600 text-white text-sm font-medium shadow-sm hover:bg-rose-700 transition-all duration-200">
+                        Contact Us
                     </a>
                 </div>
-
-                <!-- Navigation -->
-                <nav class="hidden lg:flex items-center space-x-8">
-                    <a href="../index.html" class="text-gray-700 hover:text-blue-600 transition-all duration-300 font-medium px-3 py-2 rounded-lg hover:bg-blue-50">Home</a>
-                    <a href="about.html" class="text-gray-700 hover:text-blue-600 transition-all duration-300 font-medium px-3 py-2 rounded-lg hover:bg-blue-50">About</a>
-                    <a href="solutions.html" class="text-gray-700 hover:text-blue-600 transition-all duration-300 font-medium px-3 py-2 rounded-lg hover:bg-blue-50">Solutions</a>
-                    <a href="products.html" class="text-gray-700 hover:text-blue-600 transition-all duration-300 font-medium px-3 py-2 rounded-lg hover:bg-blue-50">Products</a>
-                    <a href="portfolio.html" class="text-blue-600 font-medium px-3 py-2 rounded-lg bg-blue-50">Portfolio</a>
-                    <a href="blog.html" class="text-gray-700 hover:text-blue-600 transition-all duration-300 font-medium px-3 py-2 rounded-lg hover:bg-blue-50">Blog</a>
-                    <a href="../index.html#contact" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">Contact</a>
-                </nav>
-
-                <!-- Modern Mobile Menu Button -->
-                <button class="lg:hidden relative z-[105] w-12 h-12 rounded-xl bg-white bg-opacity-90 backdrop-blur-sm shadow-lg border border-gray-200 hover:bg-opacity-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 transition-all duration-300" id="modernMobileMenuBtn" aria-label="Toggle mobile menu">
-                    <div class="absolute inset-0 flex flex-col items-center justify-center space-y-1.5">
-                        <div class="w-5 h-0.5 bg-gray-700 transition-all duration-300 ease-out hamburger-line"></div>
-                        <div class="w-5 h-0.5 bg-gray-700 transition-all duration-300 ease-out hamburger-line"></div>
-                        <div class="w-5 h-0.5 bg-gray-700 transition-all duration-300 ease-out hamburger-line"></div>
-                    </div>
+                <button id="modernMobileMenuBtn" class="md:hidden relative w-10 h-10 flex flex-col items-center justify-center space-y-1.5 focus:outline-none" aria-label="Toggle Menu">
+                    <span class="hamburger-line block w-6 h-0.5 bg-gray-700 transition-all duration-300"></span>
+                    <span class="hamburger-line block w-6 h-0.5 bg-gray-700 transition-all duration-300"></span>
+                    <span class="hamburger-line block w-6 h-0.5 bg-gray-700 transition-all duration-300"></span>
                 </button>
             </div>
         </div>
-        
-        <!-- Modern Mobile Menu Sidebar -->
-        <div class="lg:hidden fixed inset-0 z-[100] pointer-events-none transition-all duration-500 ease-out" id="modernMobileMenu">
-            <!-- Backdrop -->
-            <div class="absolute inset-0 bg-black/0 backdrop-blur-0 transition-all duration-500 ease-out pointer-events-none" id="modernBackdrop"></div>
-            
-            <!-- Sidebar Panel -->
-            <div class="absolute right-0 top-0 h-full w-80 max-w-[85vw] transform translate-x-full transition-all duration-500 ease-out bg-white shadow-2xl border-l border-gray-200" id="modernSidebar">
-                <!-- Solid Background -->
-                <div class="absolute inset-0 bg-white"></div>
-                
-                <!-- Content -->
-                <div class="relative h-full flex flex-col">
-                    <!-- Header -->
-                    <div class="flex items-center justify-between p-6 border-b border-gray-200 bg-gradient-to-r from-blue-600 to-purple-600">
-                        <div class="flex items-center space-x-3">
-                            <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm">
-                                <img src="../saivvyMain.jpeg" alt="Saivyy" class="w-6 h-6 rounded-full object-cover">
-                            </div>
-                            <div>
-                                <h3 class="font-bold text-white">Saivyy Technologies</h3>
-                                <p class="text-xs text-blue-100">AI Solutions</p>
-                            </div>
-                        </div>
-                        <button class="w-10 h-10 rounded-xl bg-white bg-opacity-20 hover:bg-opacity-30 transition-colors duration-200 flex items-center justify-center group backdrop-blur-sm" id="modernCloseBtn">
-                            <i class="fas fa-times text-white group-hover:text-gray-100 transition-colors duration-200"></i>
-                        </button>
+    </nav>
+
+    <!-- Mobile Menu Sidebar -->
+    <div id="modernMobileMenu" class="fixed inset-0 z-[60] pointer-events-none">
+        <div id="modernBackdrop" class="absolute inset-0 transition-all duration-500"></div>
+        <div id="modernSidebar" class="absolute right-0 top-0 h-full w-72 bg-white shadow-2xl transform translate-x-full transition-transform duration-500 ease-in-out pointer-events-auto">
+            <div class="p-6 bg-rose-600">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <img src="../saivvyMain.jpeg" alt="Logo" class="w-10 h-10 border-2 border-white/30 shadow">
+                        <span class="text-lg font-bold text-white" style="font-family: 'Space Grotesk', sans-serif;">SaivyyTechnologies</span>
                     </div>
-                    
-                    <!-- Navigation -->
-                    <nav class="flex-1 p-6 space-y-3 bg-gray-50">
-                        <a href="../index.html" class="flex items-center space-x-4 px-4 py-3 rounded-xl text-gray-700 hover:bg-white hover:text-blue-600 transition-all duration-200 group shadow-sm">
-                            <i class="fas fa-home w-4 text-center text-gray-500 group-hover:text-blue-600 transition-colors duration-200"></i>
-                            <span>Home</span>
-                            <i class="fas fa-chevron-right ml-auto text-xs opacity-0 group-hover:opacity-100 transition-all duration-200"></i>
-                        </a>
-                        <a href="about.html" class="flex items-center space-x-4 px-4 py-3 rounded-xl text-gray-700 hover:bg-white hover:text-blue-600 transition-all duration-200 group shadow-sm">
-                            <i class="fas fa-users w-4 text-center text-gray-500 group-hover:text-blue-600 transition-colors duration-200"></i>
-                            <span>About</span>
-                            <i class="fas fa-chevron-right ml-auto text-xs opacity-0 group-hover:opacity-100 transition-all duration-200"></i>
-                        </a>
-                        <a href="solutions.html" class="flex items-center space-x-4 px-4 py-3 rounded-xl text-gray-700 hover:bg-white hover:text-blue-600 transition-all duration-200 group shadow-sm">
-                            <i class="fas fa-cog w-4 text-center text-gray-500 group-hover:text-blue-600 transition-colors duration-200"></i>
-                            <span>Solutions</span>
-                            <i class="fas fa-chevron-right ml-auto text-xs opacity-0 group-hover:opacity-100 transition-all duration-200"></i>
-                        </a>
-                        <a href="products.html" class="flex items-center space-x-4 px-4 py-3 rounded-xl text-gray-700 hover:bg-white hover:text-blue-600 transition-all duration-200 group shadow-sm">
-                            <i class="fas fa-cube w-4 text-center text-gray-500 group-hover:text-blue-600 transition-colors duration-200"></i>
-                            <span>Products</span>
-                            <i class="fas fa-chevron-right ml-auto text-xs opacity-0 group-hover:opacity-100 transition-all duration-200"></i>
-                        </a>
-                        <a href="portfolio.html" class="flex items-center space-x-4 px-4 py-3 rounded-xl bg-blue-600 text-white font-semibold shadow-md">
-                            <i class="fas fa-briefcase w-4 text-center"></i>
-                            <span>Portfolio</span>
-                            <i class="fas fa-chevron-right ml-auto text-xs"></i>
-                        </a>
-                        <a href="blog.html" class="flex items-center space-x-4 px-4 py-3 rounded-xl text-gray-700 hover:bg-white hover:text-blue-600 transition-all duration-200 group shadow-sm">
-                            <i class="fas fa-blog w-4 text-center text-gray-500 group-hover:text-blue-600 transition-colors duration-200"></i>
-                            <span>Blog</span>
-                            <i class="fas fa-chevron-right ml-auto text-xs opacity-0 group-hover:opacity-100 transition-all duration-200"></i>
-                        </a>
-                        
-                        <!-- Divider -->
-                        <div class="my-4 border-t border-gray-300"></div>
-                        
-                        <!-- CTA Button -->
-                        <a href="../index.html#contact" class="flex items-center justify-center space-x-3 px-4 py-4 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 text-white font-semibold shadow-lg hover:shadow-xl hover:from-orange-600 hover:to-red-600 transition-all duration-300 transform hover:scale-105">
-                            <i class="fas fa-paper-plane"></i>
-                            <span>Get in Touch</span>
-                        </a>
-                    </nav>
-                    
-                    <!-- Footer -->
-                    <div class="p-6 border-t border-gray-300 bg-gray-100">
-                        <div class="text-center text-xs text-gray-600 mb-3 font-medium">Follow Us</div>
-                        <div class="flex justify-center space-x-4">
-                            <a href="https://www.instagram.com/saivyy_technologies/?utm_source=ig_web_button_share_sheet" class="w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 transition-colors duration-200 flex items-center justify-center shadow-md">
-                                <i class="fab fa-instagram text-white"></i>
-                            </a>
-                            <a href="https://www.linkedin.com/company/saivyy-technologies/" class="w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-700 transition-colors duration-200 flex items-center justify-center shadow-md">
-                                <i class="fab fa-linkedin-in text-white"></i>
-                            </a>
-                        </div>
-                    </div>
+                    <button id="modernCloseBtn" class="w-8 h-8 flex items-center justify-center text-white hover:bg-white/20 transition-colors" aria-label="Close Menu">
+                        <i class="fas fa-times text-lg"></i>
+                    </button>
                 </div>
             </div>
+            <nav class="p-4 space-y-1">
+                <a href="../index.html" class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-rose-50 hover:text-rose-600 transition-all duration-200">
+                    <i class="fas fa-home w-5 text-center text-gray-400"></i><span class="font-medium">Home</span>
+                </a>
+                <a href="about.html" class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-rose-50 hover:text-rose-600 transition-all duration-200">
+                    <i class="fas fa-info-circle w-5 text-center text-gray-400"></i><span class="font-medium">About</span>
+                </a>
+                <a href="solutions.html" class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-rose-50 hover:text-rose-600 transition-all duration-200">
+                    <i class="fas fa-cogs w-5 text-center text-gray-400"></i><span class="font-medium">Solutions</span>
+                </a>
+                <a href="products.html" class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-rose-50 hover:text-rose-600 transition-all duration-200">
+                    <i class="fas fa-cube w-5 text-center text-gray-400"></i><span class="font-medium">Products</span>
+                </a>
+                <a href="portfolio.html" class="flex items-center space-x-3 px-4 py-3 bg-rose-50 text-rose-600 border-l-4 border-rose-600">
+                    <i class="fas fa-briefcase w-5 text-center"></i><span class="font-medium">Portfolio</span>
+                </a>
+                <a href="blog.html" class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-rose-50 hover:text-rose-600 transition-all duration-200">
+                    <i class="fas fa-blog w-5 text-center text-gray-400"></i><span class="font-medium">Blog</span>
+                </a>
+                <div class="pt-4 mt-4 border-t border-gray-200">
+                    <a href="../index.html#contact" class="flex items-center justify-center px-4 py-3 bg-rose-600 text-white font-medium hover:bg-rose-700 transition-all duration-200">
+                        <i class="fas fa-envelope mr-2"></i>Contact Us
+                    </a>
+                </div>
+            </nav>
         </div>
-    </header>
+    </div>
 
     <!-- Hero Section -->
-    <section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-gray-900 via-blue-900 to-indigo-900">
-        <div class="absolute inset-0 hero-pattern opacity-10"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/40"></div>
-        
-        <!-- Floating Elements -->
-        <div class="absolute inset-0 overflow-hidden">
-            <div class="absolute top-20 left-10 w-32 h-32 border border-cyan-500/30 rotate-45 animate-float"></div>
-            <div class="absolute top-40 right-20 w-24 h-24 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-full animate-pulse"></div>
-            <div class="absolute bottom-32 left-20 w-40 h-40 border-2 border-purple-500/20 rounded-full animate-spin-slow"></div>
-            <div class="absolute top-1/2 right-1/4 w-20 h-20 bg-gradient-to-r from-green-400/10 to-blue-400/10 rounded-full animate-bounce-slow"></div>
-            <div class="absolute bottom-1/3 right-10 w-16 h-16 border border-purple-400/20 rotate-12 animate-pulse"></div>
+    <section class="relative pt-28 pb-20 overflow-hidden" style="background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #fff1f2 100%);">
+        <div class="absolute inset-0 opacity-30">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-pink-200 rounded-full mix-blend-multiply filter blur-xl animate-pulse"></div>
+            <div class="absolute top-40 right-10 w-72 h-72 bg-rose-200 rounded-full mix-blend-multiply filter blur-xl animate-pulse" style="animation-delay: 2s;"></div>
+            <div class="absolute bottom-10 left-1/3 w-72 h-72 bg-pink-100 rounded-full mix-blend-multiply filter blur-xl animate-pulse" style="animation-delay: 4s;"></div>
         </div>
-        
-        <div class="relative z-10 w-full max-w-4xl mx-auto px-6 text-center">
-            <div class="inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/30 backdrop-blur-sm mb-8">
-                <div class="w-2 h-2 bg-green-400 rounded-full mr-3 animate-pulse"></div>
-                <span class="text-cyan-300 text-sm font-medium">Success Stories & Case Studies</span>
-            </div>
-            
-            <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-6">
-                <span class="text-white">Our</span><br>
-                <span class="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">Portfolio</span>
-            </h1>
-            
-            <p class="text-xl text-gray-300 leading-relaxed max-w-2xl mx-auto mb-8">
-                Discover how we've helped businesses across industries transform their operations with innovative AI solutions.
-            </p>
-            
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <button onclick="document.getElementById('portfolio-section').scrollIntoView({behavior: 'smooth'})" class="px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-cyan-500/25 transition-all duration-300 transform hover:-translate-y-1 hover:scale-105">
-                    <i class="fas fa-folder-open mr-2"></i>View Case Studies
-                </button>
-                <button onclick="document.getElementById('cta-section').scrollIntoView({behavior: 'smooth'})" class="px-8 py-4 border border-gray-600 text-gray-300 font-semibold rounded-lg hover:border-gray-400 hover:text-white transition-all duration-300 hover:bg-white/10">
-                    <i class="fas fa-rocket mr-2"></i>Start Your Project
-                </button>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-flex items-center px-4 py-2 bg-white border border-pink-200 shadow-sm text-sm font-medium text-rose-600 mb-6" data-aos="fade-down">
+                    <i class="fas fa-briefcase mr-2"></i>Success Stories & Case Studies
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight" data-aos="fade-up">
+                    Our <span class="text-rose-600">Portfolio</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-600 mb-10 max-w-3xl mx-auto leading-relaxed" data-aos="fade-up" data-aos-delay="100">
+                    Discover how we've helped businesses across industries transform their operations with innovative AI solutions.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="200">
+                    <button onclick="document.getElementById('portfolio-section').scrollIntoView({behavior:'smooth'})" class="px-8 py-3.5 bg-rose-600 text-white font-semibold shadow-lg hover:bg-rose-700 hover:shadow-xl transition-all duration-300">
+                        <i class="fas fa-folder-open mr-2"></i>View Case Studies
+                    </button>
+                    <button onclick="document.getElementById('cta-section').scrollIntoView({behavior:'smooth'})" class="px-8 py-3.5 bg-white text-gray-700 font-semibold border border-gray-300 shadow-sm hover:border-rose-300 hover:text-rose-600 transition-all duration-300">
+                        <i class="fas fa-rocket mr-2"></i>Start Your Project
+                    </button>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Portfolio Grid -->
     <section id="portfolio-section" class="py-20 bg-white">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-900 mb-6">Featured Projects</h2>
-                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-                    Real-world AI implementations that delivered measurable business impact.
-                </p>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="inline-flex items-center px-4 py-2 bg-rose-50 border border-pink-200 text-rose-600 text-sm font-medium mb-4">
+                    <i class="fas fa-star mr-2"></i>Featured Projects
+                </span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Real-World AI Implementations</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Projects that delivered measurable business impact across industries.</p>
             </div>
-            
-            <div class="grid lg:grid-cols-2 gap-12">
+
+            <div class="grid lg:grid-cols-2 gap-8">
                 <!-- Healthcare AI -->
-                <div class="portfolio-card bg-gradient-to-br from-blue-50 to-cyan-100 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                <div class="portfolio-card bg-white border border-gray-200 shadow-sm p-8 cursor-pointer" onclick="showPortfolioModal('healthcare-ai')" data-aos="fade-up">
                     <div class="flex items-center justify-between mb-6">
                         <div class="flex items-center">
-                            <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-cyan-600 rounded-xl flex items-center justify-center mr-4">
-                                <i class="fas fa-heartbeat text-white text-2xl"></i>
+                            <div class="w-14 h-14 bg-rose-50 border border-rose-200 flex items-center justify-center mr-4">
+                                <i class="fas fa-heartbeat text-rose-500 text-2xl"></i>
                             </div>
                             <div>
-                                <h3 class="text-2xl font-bold text-gray-900">HealthCare AI Platform</h3>
-                                <p class="text-blue-600 font-medium">Medical Diagnosis System</p>
+                                <h3 class="text-xl font-bold text-gray-900">HealthCare AI Platform</h3>
+                                <p class="text-rose-600 text-sm font-medium">Medical Diagnosis System</p>
                             </div>
                         </div>
-                        <span class="px-3 py-1 bg-green-100 text-green-800 text-sm font-medium rounded-full">Completed</span>
+                        <span class="px-3 py-1 bg-green-50 text-green-700 text-xs font-semibold border border-green-200">Completed</span>
                     </div>
-                    <p class="text-gray-700 mb-6">
-                        Advanced AI system for early disease detection and diagnosis assistance, reducing diagnostic time by 60% and improving accuracy by 35%.
-                    </p>
+                    <p class="text-gray-600 mb-6">Advanced AI system for early disease detection and diagnosis assistance, reducing diagnostic time by 60% and improving accuracy by 35%.</p>
                     <div class="grid grid-cols-2 gap-4 mb-6">
-                        <div class="text-center p-4 bg-white/50 rounded-lg">
-                            <div class="text-2xl font-bold text-blue-600">95%</div>
-                            <div class="text-sm text-gray-600">Accuracy Rate</div>
+                        <div class="text-center p-3 bg-rose-50 border border-rose-100">
+                            <div class="text-2xl font-bold text-rose-600">95%</div>
+                            <div class="text-xs text-gray-600">Accuracy Rate</div>
                         </div>
-                        <div class="text-center p-4 bg-white/50 rounded-lg">
-                            <div class="text-2xl font-bold text-blue-600">60%</div>
-                            <div class="text-sm text-gray-600">Time Reduction</div>
+                        <div class="text-center p-3 bg-rose-50 border border-rose-100">
+                            <div class="text-2xl font-bold text-rose-600">60%</div>
+                            <div class="text-xs text-gray-600">Time Reduction</div>
                         </div>
                     </div>
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">Computer Vision</span>
-                        <span class="px-3 py-1 bg-purple-100 text-purple-800 text-sm rounded-full">Deep Learning</span>
-                        <span class="px-3 py-1 bg-green-100 text-green-800 text-sm rounded-full">Medical AI</span>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 bg-gray-50 border border-gray-200 text-gray-600 text-xs">Computer Vision</span>
+                        <span class="px-2 py-1 bg-gray-50 border border-gray-200 text-gray-600 text-xs">Deep Learning</span>
+                        <span class="px-2 py-1 bg-gray-50 border border-gray-200 text-gray-600 text-xs">Medical AI</span>
                     </div>
-                    <button onclick="showPortfolioModal('healthcare-ai')" class="w-full px-6 py-3 bg-gradient-to-r from-blue-500 to-cyan-600 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-blue-500/25 transition-all duration-300">
+                    <div class="flex items-center text-rose-600 font-medium text-sm">
                         Learn More <i class="fas fa-arrow-right ml-2"></i>
-                    </button>
+                    </div>
                 </div>
+
                 <!-- Financial Analytics -->
-                <div class="portfolio-card bg-gradient-to-br from-purple-50 to-pink-100 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                <div class="portfolio-card bg-white border border-gray-200 shadow-sm p-8 cursor-pointer" onclick="showPortfolioModal('financial-analytics')" data-aos="fade-up" data-aos-delay="100">
                     <div class="flex items-center justify-between mb-6">
                         <div class="flex items-center">
-                            <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-600 rounded-xl flex items-center justify-center mr-4">
-                                <i class="fas fa-chart-line text-white text-2xl"></i>
+                            <div class="w-14 h-14 bg-purple-50 border border-purple-200 flex items-center justify-center mr-4">
+                                <i class="fas fa-chart-line text-purple-500 text-2xl"></i>
                             </div>
                             <div>
-                                <h3 class="text-2xl font-bold text-gray-900">Financial Analytics Suite</h3>
-                                <p class="text-purple-600 font-medium">Risk Assessment Platform</p>
+                                <h3 class="text-xl font-bold text-gray-900">Financial Analytics Suite</h3>
+                                <p class="text-purple-600 text-sm font-medium">Risk Assessment Platform</p>
                             </div>
                         </div>
-                        <span class="px-3 py-1 bg-green-100 text-green-800 text-sm font-medium rounded-full">Completed</span>
+                        <span class="px-3 py-1 bg-green-50 text-green-700 text-xs font-semibold border border-green-200">Completed</span>
                     </div>
-                    <p class="text-gray-700 mb-6">
-                        Comprehensive financial risk assessment and fraud detection system that processes millions of transactions in real-time.
-                    </p>
+                    <p class="text-gray-600 mb-6">Comprehensive financial risk assessment and fraud detection system that processes millions of transactions in real-time.</p>
                     <div class="grid grid-cols-2 gap-4 mb-6">
-                        <div class="text-center p-4 bg-white/50 rounded-lg">
+                        <div class="text-center p-3 bg-purple-50 border border-purple-100">
                             <div class="text-2xl font-bold text-purple-600">99.8%</div>
-                            <div class="text-sm text-gray-600">Fraud Detection</div>
+                            <div class="text-xs text-gray-600">Fraud Detection</div>
                         </div>
-                        <div class="text-center p-4 bg-white/50 rounded-lg">
+                        <div class="text-center p-3 bg-purple-50 border border-purple-100">
                             <div class="text-2xl font-bold text-purple-600">45%</div>
-                            <div class="text-sm text-gray-600">Cost Reduction</div>
+                            <div class="text-xs text-gray-600">Cost Reduction</div>
                         </div>
                     </div>
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="px-3 py-1 bg-purple-100 text-purple-800 text-sm rounded-full">Machine Learning</span>
-                        <span class="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">Real-time Analytics</span>
-                        <span class="px-3 py-1 bg-orange-100 text-orange-800 text-sm rounded-full">FinTech</span>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 bg-gray-50 border border-gray-200 text-gray-600 text-xs">Machine Learning</span>
+                        <span class="px-2 py-1 bg-gray-50 border border-gray-200 text-gray-600 text-xs">Real-time Analytics</span>
+                        <span class="px-2 py-1 bg-gray-50 border border-gray-200 text-gray-600 text-xs">FinTech</span>
                     </div>
-                    <button onclick="showPortfolioModal('financial-analytics')" class="w-full px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-600 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-purple-500/25 transition-all duration-300">
+                    <div class="flex items-center text-purple-600 font-medium text-sm">
                         Learn More <i class="fas fa-arrow-right ml-2"></i>
-                    </button>
+                    </div>
                 </div>
+
                 <!-- E-commerce Intelligence -->
-                <div class="portfolio-card bg-gradient-to-br from-green-50 to-emerald-100 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                <div class="portfolio-card bg-white border border-gray-200 shadow-sm p-8 cursor-pointer" onclick="showPortfolioModal('ecommerce-intelligence')" data-aos="fade-up">
                     <div class="flex items-center justify-between mb-6">
                         <div class="flex items-center">
-                            <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl flex items-center justify-center mr-4">
-                                <i class="fas fa-shopping-cart text-white text-2xl"></i>
+                            <div class="w-14 h-14 bg-green-50 border border-green-200 flex items-center justify-center mr-4">
+                                <i class="fas fa-shopping-cart text-green-500 text-2xl"></i>
                             </div>
                             <div>
-                                <h3 class="text-2xl font-bold text-gray-900">E-commerce Intelligence</h3>
-                                <p class="text-green-600 font-medium">Customer Behavior Analytics</p>
+                                <h3 class="text-xl font-bold text-gray-900">E-commerce Intelligence</h3>
+                                <p class="text-green-600 text-sm font-medium">Customer Behavior Analytics</p>
                             </div>
                         </div>
-                        <span class="px-3 py-1 bg-green-100 text-green-800 text-sm font-medium rounded-full">Completed</span>
+                        <span class="px-3 py-1 bg-green-50 text-green-700 text-xs font-semibold border border-green-200">Completed</span>
                     </div>
-                    <p class="text-gray-700 mb-6">
-                        AI-powered recommendation engine and customer behavior analysis platform that increased sales by 85% and improved customer retention by 65%.
-                    </p>
+                    <p class="text-gray-600 mb-6">AI-powered recommendation engine and customer behavior analysis platform that increased sales by 85% and improved customer retention by 65%.</p>
                     <div class="grid grid-cols-2 gap-4 mb-6">
-                        <div class="text-center p-4 bg-white/50 rounded-lg">
+                        <div class="text-center p-3 bg-green-50 border border-green-100">
                             <div class="text-2xl font-bold text-green-600">85%</div>
-                            <div class="text-sm text-gray-600">Sales Increase</div>
+                            <div class="text-xs text-gray-600">Sales Increase</div>
                         </div>
-                        <div class="text-center p-4 bg-white/50 rounded-lg">
+                        <div class="text-center p-3 bg-green-50 border border-green-100">
                             <div class="text-2xl font-bold text-green-600">65%</div>
-                            <div class="text-sm text-gray-600">Retention Boost</div>
+                            <div class="text-xs text-gray-600">Retention Boost</div>
                         </div>
                     </div>
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="px-3 py-1 bg-green-100 text-green-800 text-sm rounded-full">Recommendation Engine</span>
-                        <span class="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">Behavioral Analysis</span>
-                        <span class="px-3 py-1 bg-orange-100 text-orange-800 text-sm rounded-full">E-commerce</span>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 bg-gray-50 border border-gray-200 text-gray-600 text-xs">Recommendation Engine</span>
+                        <span class="px-2 py-1 bg-gray-50 border border-gray-200 text-gray-600 text-xs">Behavioral Analysis</span>
+                        <span class="px-2 py-1 bg-gray-50 border border-gray-200 text-gray-600 text-xs">E-commerce</span>
                     </div>
-                    <button onclick="showPortfolioModal('ecommerce-intelligence')" class="w-full px-6 py-3 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-green-500/25 transition-all duration-300">
+                    <div class="flex items-center text-green-600 font-medium text-sm">
                         Learn More <i class="fas fa-arrow-right ml-2"></i>
-                    </button>
+                    </div>
                 </div>
-                
+
                 <!-- Smart Manufacturing -->
-                <div class="portfolio-card bg-gradient-to-br from-orange-50 to-amber-100 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                <div class="portfolio-card bg-white border border-gray-200 shadow-sm p-8 cursor-pointer" onclick="showPortfolioModal('smart-manufacturing')" data-aos="fade-up" data-aos-delay="100">
                     <div class="flex items-center justify-between mb-6">
                         <div class="flex items-center">
-                            <div class="w-16 h-16 bg-gradient-to-r from-orange-500 to-amber-600 rounded-xl flex items-center justify-center mr-4">
-                                <i class="fas fa-cogs text-white text-2xl"></i>
+                            <div class="w-14 h-14 bg-amber-50 border border-amber-200 flex items-center justify-center mr-4">
+                                <i class="fas fa-cogs text-amber-500 text-2xl"></i>
                             </div>
                             <div>
-                                <h3 class="text-2xl font-bold text-gray-900">Smart Manufacturing</h3>
-                                <p class="text-orange-600 font-medium">Predictive Maintenance</p>
+                                <h3 class="text-xl font-bold text-gray-900">Smart Manufacturing</h3>
+                                <p class="text-amber-600 text-sm font-medium">Predictive Maintenance</p>
                             </div>
                         </div>
-                        <span class="px-3 py-1 bg-green-100 text-green-800 text-sm font-medium rounded-full">Completed</span>
+                        <span class="px-3 py-1 bg-green-50 text-green-700 text-xs font-semibold border border-green-200">Completed</span>
                     </div>
-                    <p class="text-gray-700 mb-6">
-                        Deployed IoT sensors and AI algorithms to predict equipment failures, reducing downtime by 70% and maintenance costs by 40%.
-                    </p>
+                    <p class="text-gray-600 mb-6">Deployed IoT sensors and AI algorithms to predict equipment failures, reducing downtime by 70% and maintenance costs by 40%.</p>
                     <div class="grid grid-cols-2 gap-4 mb-6">
-                        <div class="text-center p-4 bg-white/50 rounded-lg">
-                            <div class="text-2xl font-bold text-orange-600">70%</div>
-                            <div class="text-sm text-gray-600">Less Downtime</div>
+                        <div class="text-center p-3 bg-amber-50 border border-amber-100">
+                            <div class="text-2xl font-bold text-amber-600">70%</div>
+                            <div class="text-xs text-gray-600">Less Downtime</div>
                         </div>
-                        <div class="text-center p-4 bg-white/50 rounded-lg">
-                            <div class="text-2xl font-bold text-orange-600">40%</div>
-                            <div class="text-sm text-gray-600">Cost Savings</div>
+                        <div class="text-center p-3 bg-amber-50 border border-amber-100">
+                            <div class="text-2xl font-bold text-amber-600">40%</div>
+                            <div class="text-xs text-gray-600">Cost Savings</div>
                         </div>
                     </div>
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="px-3 py-1 bg-orange-100 text-orange-800 text-sm rounded-full">IoT Integration</span>
-                        <span class="px-3 py-1 bg-red-100 text-red-800 text-sm rounded-full">Predictive Analytics</span>
-                        <span class="px-3 py-1 bg-gray-100 text-gray-800 text-sm rounded-full">Manufacturing</span>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 bg-gray-50 border border-gray-200 text-gray-600 text-xs">IoT Integration</span>
+                        <span class="px-2 py-1 bg-gray-50 border border-gray-200 text-gray-600 text-xs">Predictive Analytics</span>
+                        <span class="px-2 py-1 bg-gray-50 border border-gray-200 text-gray-600 text-xs">Manufacturing</span>
                     </div>
-                    <button onclick="showPortfolioModal('smart-manufacturing')" class="w-full px-6 py-3 bg-gradient-to-r from-orange-500 to-amber-600 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-orange-500/25 transition-all duration-300">
+                    <div class="flex items-center text-amber-600 font-medium text-sm">
                         Learn More <i class="fas fa-arrow-right ml-2"></i>
-                    </button>
+                    </div>
                 </div>
-                
+
                 <!-- Autonomous Vehicle AI -->
-                <div class="portfolio-card bg-gradient-to-br from-indigo-50 to-blue-100 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                <div class="portfolio-card bg-white border border-gray-200 shadow-sm p-8 cursor-pointer" onclick="showPortfolioModal('autonomous-vehicle')" data-aos="fade-up">
                     <div class="flex items-center justify-between mb-6">
                         <div class="flex items-center">
-                            <div class="w-16 h-16 bg-gradient-to-r from-indigo-500 to-blue-600 rounded-xl flex items-center justify-center mr-4">
-                                <i class="fas fa-car text-white text-2xl"></i>
+                            <div class="w-14 h-14 bg-indigo-50 border border-indigo-200 flex items-center justify-center mr-4">
+                                <i class="fas fa-car text-indigo-500 text-2xl"></i>
                             </div>
                             <div>
-                                <h3 class="text-2xl font-bold text-gray-900">Autonomous Vehicle AI</h3>
-                                <p class="text-indigo-600 font-medium">Computer Vision & Navigation</p>
+                                <h3 class="text-xl font-bold text-gray-900">Autonomous Vehicle AI</h3>
+                                <p class="text-indigo-600 text-sm font-medium">Computer Vision & Navigation</p>
                             </div>
                         </div>
-                        <span class="px-3 py-1 bg-green-100 text-green-800 text-sm font-medium rounded-full">Completed</span>
+                        <span class="px-3 py-1 bg-green-50 text-green-700 text-xs font-semibold border border-green-200">Completed</span>
                     </div>
-                    <p class="text-gray-700 mb-6">
-                        Developed advanced computer vision and decision-making systems for autonomous vehicles, achieving 99.5% object detection accuracy and reducing accidents by 90%.
-                    </p>
+                    <p class="text-gray-600 mb-6">Developed advanced computer vision and decision-making systems for autonomous vehicles, achieving 99.5% object detection accuracy and reducing accidents by 90%.</p>
                     <div class="grid grid-cols-2 gap-4 mb-6">
-                        <div class="text-center p-4 bg-white/50 rounded-lg">
+                        <div class="text-center p-3 bg-indigo-50 border border-indigo-100">
                             <div class="text-2xl font-bold text-indigo-600">99.5%</div>
-                            <div class="text-sm text-gray-600">Detection Accuracy</div>
+                            <div class="text-xs text-gray-600">Detection Accuracy</div>
                         </div>
-                        <div class="text-center p-4 bg-white/50 rounded-lg">
+                        <div class="text-center p-3 bg-indigo-50 border border-indigo-100">
                             <div class="text-2xl font-bold text-indigo-600">90%</div>
-                            <div class="text-sm text-gray-600">Accident Reduction</div>
+                            <div class="text-xs text-gray-600">Accident Reduction</div>
                         </div>
                     </div>
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-sm rounded-full">Computer Vision</span>
-                        <span class="px-3 py-1 bg-purple-100 text-purple-800 text-sm rounded-full">Neural Networks</span>
-                        <span class="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">Automotive</span>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 bg-gray-50 border border-gray-200 text-gray-600 text-xs">Computer Vision</span>
+                        <span class="px-2 py-1 bg-gray-50 border border-gray-200 text-gray-600 text-xs">Neural Networks</span>
+                        <span class="px-2 py-1 bg-gray-50 border border-gray-200 text-gray-600 text-xs">Automotive</span>
                     </div>
-                    <button onclick="showPortfolioModal('autonomous-vehicle')" class="w-full px-6 py-3 bg-gradient-to-r from-indigo-500 to-blue-600 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-indigo-500/25 transition-all duration-300">
+                    <div class="flex items-center text-indigo-600 font-medium text-sm">
                         Learn More <i class="fas fa-arrow-right ml-2"></i>
-                    </button>
+                    </div>
                 </div>
-                
-                <!-- Supply Chain Optimization -->
-                <div class="portfolio-card bg-gradient-to-br from-teal-50 to-cyan-100 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+
+                <!-- Supply Chain -->
+                <div class="portfolio-card bg-white border border-gray-200 shadow-sm p-8 cursor-pointer" onclick="showPortfolioModal('supply-chain')" data-aos="fade-up" data-aos-delay="100">
                     <div class="flex items-center justify-between mb-6">
                         <div class="flex items-center">
-                            <div class="w-16 h-16 bg-gradient-to-r from-teal-500 to-cyan-600 rounded-xl flex items-center justify-center mr-4">
-                                <i class="fas fa-truck text-white text-2xl"></i>
+                            <div class="w-14 h-14 bg-teal-50 border border-teal-200 flex items-center justify-center mr-4">
+                                <i class="fas fa-truck text-teal-500 text-2xl"></i>
                             </div>
                             <div>
-                                <h3 class="text-2xl font-bold text-gray-900">Supply Chain Optimization</h3>
-                                <p class="text-teal-600 font-medium">Logistics & Inventory Management</p>
+                                <h3 class="text-xl font-bold text-gray-900">Supply Chain Optimization</h3>
+                                <p class="text-teal-600 text-sm font-medium">Logistics & Inventory Management</p>
                             </div>
                         </div>
-                        <span class="px-3 py-1 bg-green-100 text-green-800 text-sm font-medium rounded-full">Completed</span>
+                        <span class="px-3 py-1 bg-green-50 text-green-700 text-xs font-semibold border border-green-200">Completed</span>
                     </div>
-                    <p class="text-gray-700 mb-6">
-                        AI-driven supply chain optimization platform that reduced logistics costs by 55% and improved delivery times by 40% for a global retailer.
-                    </p>
+                    <p class="text-gray-600 mb-6">AI-driven supply chain optimization platform that reduced logistics costs by 55% and improved delivery times by 40% for a global retailer.</p>
                     <div class="grid grid-cols-2 gap-4 mb-6">
-                        <div class="text-center p-4 bg-white/50 rounded-lg">
+                        <div class="text-center p-3 bg-teal-50 border border-teal-100">
                             <div class="text-2xl font-bold text-teal-600">55%</div>
-                            <div class="text-sm text-gray-600">Cost Reduction</div>
+                            <div class="text-xs text-gray-600">Cost Reduction</div>
                         </div>
-                        <div class="text-center p-4 bg-white/50 rounded-lg">
+                        <div class="text-center p-3 bg-teal-50 border border-teal-100">
                             <div class="text-2xl font-bold text-teal-600">40%</div>
-                            <div class="text-sm text-gray-600">Faster Delivery</div>
+                            <div class="text-xs text-gray-600">Faster Delivery</div>
                         </div>
                     </div>
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="px-3 py-1 bg-teal-100 text-teal-800 text-sm rounded-full">Route Optimization</span>
-                        <span class="px-3 py-1 bg-cyan-100 text-cyan-800 text-sm rounded-full">Demand Forecasting</span>
-                        <span class="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">Logistics</span>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 bg-gray-50 border border-gray-200 text-gray-600 text-xs">Route Optimization</span>
+                        <span class="px-2 py-1 bg-gray-50 border border-gray-200 text-gray-600 text-xs">Demand Forecasting</span>
+                        <span class="px-2 py-1 bg-gray-50 border border-gray-200 text-gray-600 text-xs">Logistics</span>
                     </div>
-                    <button onclick="showPortfolioModal('supply-chain')" class="w-full px-6 py-3 bg-gradient-to-r from-teal-500 to-cyan-600 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-teal-500/25 transition-all duration-300">
+                    <div class="flex items-center text-teal-600 font-medium text-sm">
                         Learn More <i class="fas fa-arrow-right ml-2"></i>
-                    </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -521,443 +354,217 @@
 
     <!-- Stats Section -->
     <section class="py-20 bg-gray-50" data-aos="fade-up">
-        <div class="container mx-auto px-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-900 mb-6">Our Impact</h2>
-                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-                    Numbers that speak to our commitment to delivering exceptional results.
-                </p>
+                <span class="inline-flex items-center px-4 py-2 bg-white border border-pink-200 text-rose-600 text-sm font-medium mb-4">
+                    <i class="fas fa-chart-bar mr-2"></i>Our Impact
+                </span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Numbers That Speak</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Our commitment to delivering exceptional results, measured in impact.</p>
             </div>
-            
+
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="stats-counter text-center p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
-                    <div class="text-5xl font-bold text-blue-600 mb-2 counter" data-target="500">0</div>
-                    <div class="text-xl font-semibold text-gray-900 mb-2">Projects Completed</div>
-                    <p class="text-gray-600">Successfully delivered AI solutions across industries</p>
+                <div class="text-center p-6 bg-white border border-gray-200 shadow-sm hover:shadow-md transition-shadow" data-aos="fade-up">
+                    <div class="text-4xl font-bold text-rose-600 mb-2">500+</div>
+                    <div class="text-lg font-semibold text-gray-900 mb-1">Projects Completed</div>
+                    <p class="text-gray-600 text-sm">Successfully delivered AI solutions across industries</p>
                 </div>
-                
-                <div class="stats-counter text-center p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
-                    <div class="text-5xl font-bold text-green-600 mb-2 counter" data-target="98">0</div>
-                    <div class="text-xl font-semibold text-gray-900 mb-2">Client Satisfaction</div>
-                    <p class="text-gray-600">Clients rate our services as excellent</p>
+                <div class="text-center p-6 bg-white border border-gray-200 shadow-sm hover:shadow-md transition-shadow" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-4xl font-bold text-pink-600 mb-2">98%</div>
+                    <div class="text-lg font-semibold text-gray-900 mb-1">Client Satisfaction</div>
+                    <p class="text-gray-600 text-sm">Clients rate our services as excellent</p>
                 </div>
-                
-                <div class="stats-counter text-center p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
-                    <div class="text-5xl font-bold text-purple-600 mb-2 counter" data-target="2">0</div>
-                    <div class="text-xl font-semibold text-gray-900 mb-2">Value Generated</div>
-                    <p class="text-gray-600">Total business value created for clients (Billions)</p>
+                <div class="text-center p-6 bg-white border border-gray-200 shadow-sm hover:shadow-md transition-shadow" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-4xl font-bold text-rose-600 mb-2">$2B+</div>
+                    <div class="text-lg font-semibold text-gray-900 mb-1">Value Generated</div>
+                    <p class="text-gray-600 text-sm">Total business value created for clients</p>
                 </div>
-                
-                <div class="stats-counter text-center p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
-                    <div class="text-5xl font-bold text-orange-600 mb-2 counter" data-target="50">0</div>
-                    <div class="text-xl font-semibold text-gray-900 mb-2">Industries Served</div>
-                    <p class="text-gray-600">Diverse portfolio across multiple sectors</p>
+                <div class="text-center p-6 bg-white border border-gray-200 shadow-sm hover:shadow-md transition-shadow" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-4xl font-bold text-pink-600 mb-2">50+</div>
+                    <div class="text-lg font-semibold text-gray-900 mb-1">Industries Served</div>
+                    <p class="text-gray-600 text-sm">Diverse portfolio across multiple sectors</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Portfolio Modal -->
-    <div id="portfolioModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
-        <div id="portfolioModalOverlay" class="absolute inset-0"></div>
-        <div id="portfolioModalContent" class="relative bg-white rounded-2xl max-w-4xl max-h-[90vh] overflow-y-auto mx-4 transform scale-95 opacity-0">
-            <!-- Modal Header -->
-            <div class="sticky top-0 bg-white border-b border-gray-200 px-8 py-6 flex items-center justify-between rounded-t-2xl">
-                <div class="flex items-center">
-                    <div id="portfolioModalIcon" class="w-16 h-16 rounded-xl flex items-center justify-center mr-4">
-                        <i id="portfolioModalIconElement" class="text-white text-2xl"></i>
-                    </div>
-                    <div>
-                        <h2 id="portfolioModalTitle" class="text-3xl font-bold text-gray-900"></h2>
-                        <p id="portfolioModalSubtitle" class="text-lg font-medium"></p>
-                    </div>
-                </div>
-                <button id="closePortfolioModal" class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-                    <i class="fas fa-times text-gray-500 text-xl"></i>
-                </button>
-            </div>
-
-            <!-- Modal Content -->
-            <div class="p-8">
-                <!-- Project Overview -->
-                <div class="mb-8">
-                    <h3 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
-                        <i class="fas fa-info-circle text-blue-500 mr-3"></i>
-                        Project Overview
-                    </h3>
-                    <p id="portfolioModalDescription" class="text-gray-700 text-lg leading-relaxed"></p>
-                </div>
-
-                <!-- Key Achievements -->
-                <div class="mb-8">
-                    <h3 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
-                        <i class="fas fa-trophy text-yellow-500 mr-3"></i>
-                        Key Achievements
-                    </h3>
-                    <ul id="portfolioModalAchievements" class="space-y-3"></ul>
-                </div>
-
-                <!-- Technologies Used -->
-                <div class="mb-8">
-                    <h3 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
-                        <i class="fas fa-code text-purple-500 mr-3"></i>
-                        Technologies Used
-                    </h3>
-                    <ul id="portfolioModalTechnologies" class="space-y-3"></ul>
-                </div>
-
-                <!-- Business Impact -->
-                <div class="mb-8">
-                    <h3 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
-                        <i class="fas fa-chart-bar text-green-500 mr-3"></i>
-                        Business Impact
-                    </h3>
-                    <ul id="portfolioModalImpact" class="space-y-3"></ul>
-                </div>
-
-                <!-- Implementation Details -->
-                <div class="mb-8">
-                    <h3 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
-                        <i class="fas fa-cogs text-orange-500 mr-3"></i>
-                        Implementation Details
-                    </h3>
-                    <ul id="portfolioModalImplementation" class="space-y-3"></ul>
-                </div>
-
-                <!-- Project Timeline & Investment -->
-                <div class="grid md:grid-cols-2 gap-8 mb-8">
-                    <div class="bg-gray-50 p-6 rounded-xl">
-                        <h4 class="text-xl font-bold text-gray-900 mb-3 flex items-center">
-                            <i class="fas fa-calendar text-blue-500 mr-2"></i>
-                            Project Timeline
-                        </h4>
-                        <p id="portfolioModalTimeline" class="text-gray-700"></p>
-                    </div>
-                    <div class="bg-gray-50 p-6 rounded-xl">
-                        <h4 class="text-xl font-bold text-gray-900 mb-3 flex items-center">
-                            <i class="fas fa-dollar-sign text-green-500 mr-2"></i>
-                            Investment Range
-                        </h4>
-                        <p id="portfolioModalInvestment" class="text-gray-700"></p>
-                    </div>
-                </div>
-
-                <!-- Action Buttons -->
-                <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t border-gray-200">
-                    <button onclick="scrollToCTA()" class="flex-1 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg hover:shadow-lg transition-all duration-300 transform hover:scale-105">
-                        <i class="fas fa-rocket mr-2"></i>Start Similar Project
-                    </button>
-                    <button onclick="closePortfolioModal()" class="flex-1 px-6 py-3 border border-gray-300 text-gray-700 font-semibold rounded-lg hover:bg-gray-50 transition-all duration-300">
-                        <i class="fas fa-times mr-2"></i>Close
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- CTA Section -->
-    <section id="cta-section" class="py-20 bg-gradient-to-r from-blue-600 to-purple-600" data-aos="fade-up">
-        <div class="container mx-auto px-6 text-center">
-            <h2 class="text-4xl font-bold text-white mb-6">Ready to Join Our Success Stories?</h2>
-            <p class="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
-                Let's discuss how we can help you achieve similar results with our AI solutions.
-            </p>
+    <section id="cta-section" class="py-20 relative overflow-hidden" style="background: linear-gradient(135deg, #e11d48, #db2777, #ec4899);">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-full h-full" style="background-image: radial-gradient(circle at 25% 25%, white 1px, transparent 1px); background-size: 40px 40px;"></div>
+        </div>
+        <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Ready to Join Our Success Stories?</h2>
+            <p class="text-lg text-white/90 mb-10 max-w-2xl mx-auto">Let's discuss how we can help you achieve similar results with our AI solutions.</p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="../index.html#contact" class="px-8 py-4 bg-white text-blue-600 font-semibold rounded-lg hover:bg-gray-100 transition-all duration-300 transform hover:-translate-y-1">
-                    Start Your Project
+                <a href="../index.html#contact" class="px-8 py-3.5 bg-white text-rose-600 font-semibold shadow-lg hover:bg-gray-50 hover:shadow-xl transition-all duration-300">
+                    <i class="fas fa-rocket mr-2"></i>Start Your Project
                 </a>
-                <a href="solutions.html" class="px-8 py-4 border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-blue-600 transition-all duration-300">
-                    View Our Solutions
+                <a href="solutions.html" class="px-8 py-3.5 bg-transparent text-white font-semibold border-2 border-white/40 hover:bg-white/10 hover:border-white transition-all duration-300">
+                    <i class="fas fa-cogs mr-2"></i>View Our Solutions
                 </a>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="relative overflow-hidden">
-        <!-- Futuristic Footer Background -->
-        <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900">
-            <!-- Neural Network Pattern -->
-            <div class="absolute inset-0 opacity-20">
-                <svg class="w-full h-full" viewBox="0 0 1200 600">
-                    <defs>
-                        <pattern id="footerGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="url(#footerGridGradient)" stroke-width="0.5"/>
-                        </pattern>
-                        <linearGradient id="footerGridGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:0.4" />
-                            <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0.2" />
-                        </linearGradient>
-                    </defs>
-                    <rect width="100%" height="100%" fill="url(#footerGrid)" />
-                </svg>
-            </div>
-            
-            <!-- Floating Elements -->
-            <div class="absolute inset-0 overflow-hidden pointer-events-none">
-                <div class="absolute top-10 left-10 w-24 h-24 bg-blue-500/10 rounded-full animate-float"></div>
-                <div class="absolute top-20 right-20 w-32 h-32 bg-indigo-500/10 rounded-full animate-pulse-slow"></div>
-                <div class="absolute bottom-10 left-1/3 w-20 h-20 bg-purple-500/10 rounded-full animate-bounce-slow"></div>
-                <div class="absolute bottom-20 right-1/4 w-28 h-28 bg-cyan-500/10 rounded-full animate-float" style="animation-delay: 1s"></div>
-            </div>
-            
-            <!-- Circuit Lines -->
-            <div class="absolute inset-0 opacity-30">
-                <svg class="w-full h-full" viewBox="0 0 1200 600">
-                    <path class="animate-pulse" d="M0,300 Q300,150 600,300 T1200,300" stroke="url(#footerCircuitGradient)" stroke-width="1" fill="none"/>
-                    <path class="animate-pulse" d="M0,200 Q400,50 800,200 T1200,200" stroke="url(#footerCircuitGradient)" stroke-width="1" fill="none" style="animation-delay: 0.5s"/>
-                    <path class="animate-pulse" d="M0,400 Q200,550 400,400 T800,400 T1200,400" stroke="url(#footerCircuitGradient)" stroke-width="1" fill="none" style="animation-delay: 1s"/>
-                    <defs>
-                        <linearGradient id="footerCircuitGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:0" />
-                            <stop offset="50%" style="stop-color:#3b82f6;stop-opacity:0.8" />
-                            <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0" />
-                        </linearGradient>
-                    </defs>
-                </svg>
-            </div>
+    <footer class="bg-gray-50 pt-16 pb-8 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ec4899" stroke-width="0.5"/></pattern></defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
         </div>
-        
-        <div class="container mx-auto px-6 py-20 relative z-10">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-                <!-- Company Info -->
-                <div class="lg:col-span-2" data-aos="fade-up" data-aos-delay="100">
-                    <div class="mb-8">
-                        <div class="flex items-center space-x-4 mb-6">
-                            <div class="relative">
-                                <img src="../saivvyMain.jpeg" alt="Saivyy Technologies Logo" class="w-16 h-16 rounded-full border-2 border-blue-400/30 shadow-lg shadow-blue-400/20">
-                                <div class="absolute inset-0 rounded-full bg-gradient-to-r from-blue-400/20 to-purple-400/20 animate-pulse"></div>
-                            </div>
-                            <div>
-                                <h3 class="text-3xl font-playfair font-bold bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">Saivyy Technologies</h3>
-                                <p class="text-blue-300 font-medium">AI Innovation Leaders</p>
-                            </div>
-                        </div>
-                        
-                        <p class="text-gray-300 leading-relaxed mb-8 max-w-lg text-lg">
-                            Pioneering the future with cutting-edge AI and Generative AI solutions. 
-                            We transform businesses through intelligent automation and innovation.
-                        </p>
-                        
-                        <!-- Social Media Links -->
-                        <div class="flex space-x-4">
-                            <a href="#" class="group relative w-12 h-12 bg-gradient-to-r from-blue-600/20 to-blue-700/20 backdrop-blur-sm border border-blue-400/30 rounded-xl flex items-center justify-center text-blue-400 hover:text-white hover:border-blue-400 transition-all duration-300 transform hover:scale-110 hover:rotate-6" target="_blank">
-                                <i class="fab fa-linkedin-in text-lg"></i>
-                                <div class="absolute inset-0 bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
-                            </a>
-                            <a href="https://x.com/SaivyyTech" class="group relative w-12 h-12 bg-gradient-to-r from-sky-500/20 to-sky-600/20 backdrop-blur-sm border border-sky-400/30 rounded-xl flex items-center justify-center text-sky-400 hover:text-white hover:border-sky-400 transition-all duration-300 transform hover:scale-110 hover:rotate-6" target="_blank">
-                                <i class="fab fa-twitter text-lg"></i>
-                                <div class="absolute inset-0 bg-gradient-to-r from-sky-500 to-sky-600 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
-                            </a>
-                            <a href="https://www.instagram.com/saivyy_technologies/" class="group relative w-12 h-12 bg-gradient-to-r from-pink-500/20 to-rose-500/20 backdrop-blur-sm border border-pink-400/30 rounded-xl flex items-center justify-center text-pink-400 hover:text-white hover:border-pink-400 transition-all duration-300 transform hover:scale-110 hover:rotate-6" target="_blank">
-                                <i class="fab fa-instagram text-lg"></i>
-                                <div class="absolute inset-0 bg-gradient-to-r from-pink-500 to-rose-500 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
-                            </a>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <img src="../saivvyMain.jpeg" alt="Saivyy Technologies Logo" class="w-12 h-12 border-2 border-pink-100 shadow-sm">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900" style="font-family: 'Space Grotesk', sans-serif;">Saivyy<span class="text-rose-600">Tech</span></h3>
+                            <p class="text-pink-500 text-sm font-medium">AI Innovation Leaders</p>
                         </div>
                     </div>
+                    <p class="text-gray-600 leading-relaxed mb-6">Pioneering the future with cutting-edge AI and Generative AI solutions. We transform businesses through intelligent automation.</p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-10 h-10 bg-white border border-gray-200 flex items-center justify-center text-gray-500 hover:text-rose-600 hover:border-rose-300 transition-all duration-300" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://x.com/SaivyyTech" class="w-10 h-10 bg-white border border-gray-200 flex items-center justify-center text-gray-500 hover:text-rose-600 hover:border-rose-300 transition-all duration-300" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/saivyy_technologies/" class="w-10 h-10 bg-white border border-gray-200 flex items-center justify-center text-gray-500 hover:text-pink-500 hover:border-pink-300 transition-all duration-300" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </div>
                 </div>
-                
-                <!-- Quick Links -->
-                <div data-aos="fade-up" data-aos-delay="200">
-                    <h4 class="text-xl font-bold mb-8 text-white flex items-center">
-                        <i class="fas fa-link text-blue-400 mr-3 animate-pulse"></i>
-                        Quick Links
-                    </h4>
-                    <ul class="space-y-4">
-                        <li>
-                            <a href="about.html" class="group flex items-center space-x-3 text-gray-300 hover:text-blue-400 transition-all duration-300 transform hover:translate-x-2">
-                                <div class="w-2 h-2 bg-blue-400 rounded-full group-hover:scale-150 transition-transform duration-300"></div>
-                                <span class="font-medium">About Us</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="solutions.html" class="group flex items-center space-x-3 text-gray-300 hover:text-blue-400 transition-all duration-300 transform hover:translate-x-2">
-                                <div class="w-2 h-2 bg-blue-400 rounded-full group-hover:scale-150 transition-transform duration-300"></div>
-                                <span class="font-medium">Our Solutions</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="portfolio.html" class="group flex items-center space-x-3 text-gray-300 hover:text-blue-400 transition-all duration-300 transform hover:translate-x-2">
-                                <div class="w-2 h-2 bg-blue-400 rounded-full group-hover:scale-150 transition-transform duration-300"></div>
-                                <span class="font-medium">Portfolio</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="blog.html" class="group flex items-center space-x-3 text-gray-300 hover:text-blue-400 transition-all duration-300 transform hover:translate-x-2">
-                                <div class="w-2 h-2 bg-blue-400 rounded-full group-hover:scale-150 transition-transform duration-300"></div>
-                                <span class="font-medium">Blog</span>
-                            </a>
-                        </li>
+                <div>
+                    <h4 class="text-lg font-bold text-gray-900 mb-6 flex items-center"><i class="fas fa-link text-pink-500 mr-2"></i>Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="about.html" class="flex items-center text-gray-600 hover:text-rose-600 transition-colors"><i class="fas fa-chevron-right text-xs text-pink-400 mr-2"></i>About Us</a></li>
+                        <li><a href="solutions.html" class="flex items-center text-gray-600 hover:text-rose-600 transition-colors"><i class="fas fa-chevron-right text-xs text-pink-400 mr-2"></i>Our Solutions</a></li>
+                        <li><a href="products.html" class="flex items-center text-gray-600 hover:text-rose-600 transition-colors"><i class="fas fa-chevron-right text-xs text-pink-400 mr-2"></i>Products</a></li>
+                        <li><a href="blog.html" class="flex items-center text-gray-600 hover:text-rose-600 transition-colors"><i class="fas fa-chevron-right text-xs text-pink-400 mr-2"></i>Blog</a></li>
                     </ul>
                 </div>
-                
-                <!-- Services -->
-                <div data-aos="fade-up" data-aos-delay="300">
-                    <h4 class="text-xl font-bold mb-8 text-white flex items-center">
-                        <i class="fas fa-cogs text-purple-400 mr-3 animate-spin-slow"></i>
-                        Services
-                    </h4>
-                    <ul class="space-y-4">
-                        <li>
-                            <div class="group flex items-center space-x-3 text-gray-300">
-                                <div class="w-2 h-2 bg-purple-400 rounded-full group-hover:scale-150 transition-transform duration-300"></div>
-                                <span class="font-medium">AI Automation</span>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="group flex items-center space-x-3 text-gray-300">
-                                <div class="w-2 h-2 bg-purple-400 rounded-full group-hover:scale-150 transition-transform duration-300"></div>
-                                <span class="font-medium">Generative AI</span>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="group flex items-center space-x-3 text-gray-300">
-                                <div class="w-2 h-2 bg-purple-400 rounded-full group-hover:scale-150 transition-transform duration-300"></div>
-                                <span class="font-medium">Machine Learning</span>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="group flex items-center space-x-3 text-gray-300">
-                                <div class="w-2 h-2 bg-purple-400 rounded-full group-hover:scale-150 transition-transform duration-300"></div>
-                                <span class="font-medium">Data Analytics</span>
-                            </div>
-                        </li>
+                <div>
+                    <h4 class="text-lg font-bold text-gray-900 mb-6 flex items-center"><i class="fas fa-cogs text-pink-500 mr-2"></i>Services</h4>
+                    <ul class="space-y-3">
+                        <li><span class="flex items-center text-gray-600"><i class="fas fa-chevron-right text-xs text-pink-400 mr-2"></i>AI Automation</span></li>
+                        <li><span class="flex items-center text-gray-600"><i class="fas fa-chevron-right text-xs text-pink-400 mr-2"></i>Generative AI</span></li>
+                        <li><span class="flex items-center text-gray-600"><i class="fas fa-chevron-right text-xs text-pink-400 mr-2"></i>Machine Learning</span></li>
+                        <li><span class="flex items-center text-gray-600"><i class="fas fa-chevron-right text-xs text-pink-400 mr-2"></i>Data Analytics</span></li>
                     </ul>
                 </div>
-                
-                <!-- Contact Info -->
-                <div data-aos="fade-up" data-aos-delay="400">
-                    <h4 class="text-xl font-bold mb-8 text-white flex items-center">
-                        <i class="fas fa-envelope text-cyan-400 mr-3 animate-pulse"></i>
-                        Contact
-                    </h4>
-                    <ul class="space-y-6">
-                        <li class="flex items-start space-x-4">
-                            <div class="w-10 h-10 bg-gradient-to-r from-green-500/20 to-emerald-500/20 backdrop-blur-sm border border-green-400/30 rounded-lg flex items-center justify-center flex-shrink-0">
-                                <i class="fas fa-globe text-green-400 text-sm"></i>
-                            </div>
-                            <div>
-                                <p class="text-white font-medium">Company</p>
-                                <p class="text-gray-300 text-sm">Saivyy Technologies</p>
-                            </div>
+                <div>
+                    <h4 class="text-lg font-bold text-gray-900 mb-6 flex items-center"><i class="fas fa-envelope text-pink-500 mr-2"></i>Contact</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start space-x-3">
+                            <div class="w-9 h-9 bg-white border border-gray-200 flex items-center justify-center flex-shrink-0"><i class="fas fa-globe text-pink-500 text-sm"></i></div>
+                            <div><p class="text-gray-900 font-medium text-sm">Company</p><p class="text-gray-600 text-sm">Saivyy Technologies</p></div>
                         </li>
-                        <li class="flex items-start space-x-4">
-                            <div class="w-10 h-10 bg-gradient-to-r from-blue-500/20 to-blue-600/20 backdrop-blur-sm border border-blue-400/30 rounded-lg flex items-center justify-center flex-shrink-0">
-                                <i class="fas fa-phone text-blue-400 text-sm"></i>
-                            </div>
-                            <div>
-                                <p class="text-white font-medium">Phone</p>
-                                <p class="text-gray-300 text-sm">+91 9318381279</p>
-                            </div>
+                        <li class="flex items-start space-x-3">
+                            <div class="w-9 h-9 bg-white border border-gray-200 flex items-center justify-center flex-shrink-0"><i class="fas fa-phone text-pink-500 text-sm"></i></div>
+                            <div><p class="text-gray-900 font-medium text-sm">Phone</p><p class="text-gray-600 text-sm">+91 9318381279</p></div>
                         </li>
-                        <li class="flex items-start space-x-4">
-                            <div class="w-10 h-10 bg-gradient-to-r from-purple-500/20 to-purple-600/20 backdrop-blur-sm border border-purple-400/30 rounded-lg flex items-center justify-center flex-shrink-0">
-                                <i class="fas fa-envelope text-purple-400 text-sm"></i>
-                            </div>
-                            <div>
-                                <p class="text-white font-medium">Email</p>
-                                <p class="text-gray-300 text-sm break-all">founder@saivyytechnologies.in</p>
-                            </div>
+                        <li class="flex items-start space-x-3">
+                            <div class="w-9 h-9 bg-white border border-gray-200 flex items-center justify-center flex-shrink-0"><i class="fas fa-envelope text-pink-500 text-sm"></i></div>
+                            <div><p class="text-gray-900 font-medium text-sm">Email</p><p class="text-gray-600 text-sm break-all">founder@saivyytechnologies.in</p></div>
                         </li>
                     </ul>
                 </div>
             </div>
-            
-            <!-- Footer Bottom -->
-            <div class="border-t border-gray-700/50 mt-16 pt-8" data-aos="fade-up" data-aos-delay="500">
+            <div class="border-t border-gray-200 pt-8">
                 <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
                     <div class="text-center md:text-left">
-                        <p class="text-gray-400 text-lg">&copy; 2025 <span class="text-blue-400 font-semibold">Saivyy Technologies</span>. All rights reserved.</p>
-                        <p class="text-gray-500 text-sm mt-1">Pioneering AI Innovation Since 2024</p>
+                        <p class="text-gray-500">&copy; 2025 <span class="text-rose-600 font-semibold">Saivyy Technologies</span>. All rights reserved.</p>
+                        <p class="text-gray-400 text-sm mt-1">Pioneering AI Innovation Since 2024</p>
                     </div>
-                    
                 </div>
-                
-                <!-- Animated Divider -->
-                <div class="mt-8 relative">
-                    <div class="h-px bg-gradient-to-r from-transparent via-blue-400/50 to-transparent animate-pulse"></div>
-                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                        <div class="w-3 h-3 bg-blue-400 rounded-full animate-ping"></div>
-                        <div class="absolute inset-0 w-3 h-3 bg-blue-400 rounded-full animate-pulse"></div>
-                    </div>
+                <div class="mt-6 relative">
+                    <div class="h-px bg-gradient-to-r from-transparent via-pink-300 to-transparent"></div>
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2"><div class="w-2.5 h-2.5 bg-pink-400 rounded-full"></div></div>
                 </div>
             </div>
         </div>
     </footer>
 
+    <!-- Portfolio Modal -->
+    <div id="portfolioModal" class="fixed inset-0 z-50 hidden">
+        <div id="portfolioModalOverlay" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+        <div class="relative z-10 flex items-center justify-center min-h-screen p-4">
+            <div id="portfolioModalContent" class="bg-white shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto transform transition-all duration-300 scale-95 opacity-0">
+                <div class="sticky top-0 bg-white border-b border-gray-200 px-8 py-6 flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div id="portfolioModalIcon" class="w-14 h-14 flex items-center justify-center mr-4">
+                            <i id="portfolioModalIconElement" class="text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h2 id="portfolioModalTitle" class="text-2xl font-bold text-gray-900"></h2>
+                            <p id="portfolioModalSubtitle" class="text-sm font-medium text-gray-500"></p>
+                        </div>
+                    </div>
+                    <button id="closePortfolioModal" class="p-2 hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-times text-gray-500 text-xl"></i>
+                    </button>
+                </div>
+                <div class="p-8">
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 flex items-center"><i class="fas fa-info-circle text-rose-500 mr-3"></i>Project Overview</h3>
+                        <p id="portfolioModalDescription" class="text-gray-700 leading-relaxed"></p>
+                    </div>
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 flex items-center"><i class="fas fa-trophy text-amber-500 mr-3"></i>Key Achievements</h3>
+                        <ul id="portfolioModalAchievements" class="space-y-2"></ul>
+                    </div>
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 flex items-center"><i class="fas fa-code text-purple-500 mr-3"></i>Technologies Used</h3>
+                        <ul id="portfolioModalTechnologies" class="space-y-2"></ul>
+                    </div>
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 flex items-center"><i class="fas fa-chart-bar text-green-500 mr-3"></i>Business Impact</h3>
+                        <ul id="portfolioModalImpact" class="space-y-2"></ul>
+                    </div>
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 flex items-center"><i class="fas fa-cogs text-rose-500 mr-3"></i>Implementation Details</h3>
+                        <ul id="portfolioModalImplementation" class="space-y-2"></ul>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-rose-50 border border-rose-100 p-5">
+                            <h4 class="font-bold text-gray-900 mb-2 flex items-center"><i class="fas fa-calendar text-rose-500 mr-2"></i>Project Timeline</h4>
+                            <p id="portfolioModalTimeline" class="text-gray-700 text-sm"></p>
+                        </div>
+                        <div class="bg-green-50 border border-green-100 p-5">
+                            <h4 class="font-bold text-gray-900 mb-2 flex items-center"><i class="fas fa-dollar-sign text-green-500 mr-2"></i>Investment Range</h4>
+                            <p id="portfolioModalInvestment" class="text-gray-700 text-sm"></p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t border-gray-200">
+                        <button onclick="scrollToCTA()" class="flex-1 px-6 py-3 bg-rose-600 text-white font-semibold hover:bg-rose-700 transition-all duration-300">
+                            <i class="fas fa-rocket mr-2"></i>Start Similar Project
+                        </button>
+                        <button onclick="closePortfolioModal()" class="flex-1 px-6 py-3 border border-gray-300 text-gray-700 font-semibold hover:bg-gray-50 transition-all duration-300">
+                            <i class="fas fa-times mr-2"></i>Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Scripts -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        AOS.init({
-            duration: 1000,
-            once: true
-        });
+        AOS.init({ duration: 600, once: true, throttleDelay: 99, debounceDelay: 50, disable: window.innerWidth < 768 });
+        document.addEventListener('scroll', function() {}, { passive: true });
+        document.addEventListener('touchstart', function() {}, { passive: true });
 
-        // GSAP Animations
-        gsap.registerPlugin(ScrollTrigger);
-
-        // Case study cards stagger animation
-        gsap.from(".case-study-card", {
-            duration: 0.8,
-            y: 50,
-            opacity: 0,
-            stagger: 0.12,
-            ease: "power2.out",
-            scrollTrigger: {
-                trigger: ".case-study-card",
-                start: "top 80%"
-            }
-        });
-        
-        // Counter animation for stats
-        function animateCounters() {
-            const counters = document.querySelectorAll('.counter');
-            
-            counters.forEach(counter => {
-                const target = parseInt(counter.getAttribute('data-target'));
-                const increment = target / 100;
-                let current = 0;
-                
-                const updateCounter = () => {
-                    if (current < target) {
-                        current += increment;
-                        counter.textContent = Math.ceil(current);
-                        setTimeout(updateCounter, 20);
-                    } else {
-                        counter.textContent = target;
-                        if (target === 2) {
-                            counter.textContent = '$2B+';
-                        } else if (target === 500) {
-                            counter.textContent = '500+';
-                        } else if (target === 50) {
-                            counter.textContent = '50+';
-                        } else if (target === 98) {
-                            counter.textContent = '98%';
-                        }
-                    }
-                };
-                
-                updateCounter();
-            });
+        function scrollToCTA() {
+            document.getElementById('cta-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            closePortfolioModal();
         }
-        
-        // Trigger counter animation when stats section is visible
-        gsap.registerPlugin(ScrollTrigger);
-        ScrollTrigger.create({
-            trigger: '.stats-counter',
-            start: 'top 80%',
-            onEnter: animateCounters,
-            once: true
-        });
-        
-        // Portfolio Modal Functionality
+
         function showPortfolioModal(portfolioId) {
             const portfolioData = {
                 'healthcare-ai': {
                     title: 'HealthCare AI Platform',
                     subtitle: 'Medical Diagnosis System',
                     icon: 'fas fa-heartbeat',
-                    iconBg: 'bg-gradient-to-r from-blue-500 to-cyan-600',
+                    iconBg: 'bg-gradient-to-r from-rose-500 to-pink-600',
                     description: 'Revolutionary AI-powered medical diagnosis platform that combines computer vision, deep learning, and natural language processing to assist healthcare professionals in early disease detection and accurate diagnosis. The system processes medical images, patient data, and clinical notes to provide comprehensive diagnostic insights.',
                     achievements: [
                         'Achieved 95% diagnostic accuracy across multiple medical conditions',
@@ -1071,7 +678,7 @@
                     title: 'Smart Manufacturing',
                     subtitle: 'Predictive Maintenance',
                     icon: 'fas fa-cogs',
-                    iconBg: 'bg-gradient-to-r from-orange-500 to-amber-600',
+                    iconBg: 'bg-gradient-to-r from-amber-500 to-orange-600',
                     description: 'IoT-enabled smart manufacturing platform that combines sensor data, machine learning, and predictive analytics to optimize production processes, predict equipment failures, and minimize downtime. The system monitors thousands of industrial assets in real-time.',
                     achievements: [
                         'Reduced unplanned downtime by 70% across manufacturing facilities',
@@ -1182,176 +789,87 @@
                     investment: '$5M - $12M (varies by supply chain complexity and scale)'
                 }
             };
-            
+
             const data = portfolioData[portfolioId];
             if (!data) return;
-            
-            // Update modal content
+
             document.getElementById('portfolioModalTitle').textContent = data.title;
             document.getElementById('portfolioModalSubtitle').textContent = data.subtitle;
             document.getElementById('portfolioModalIconElement').className = data.icon + ' text-white text-2xl';
-            document.getElementById('portfolioModalIcon').className = 'w-16 h-16 rounded-xl flex items-center justify-center mr-4 ' + data.iconBg;
+            document.getElementById('portfolioModalIcon').className = 'w-14 h-14 flex items-center justify-center mr-4 ' + data.iconBg;
             document.getElementById('portfolioModalDescription').textContent = data.description;
             document.getElementById('portfolioModalTimeline').textContent = data.timeline;
             document.getElementById('portfolioModalInvestment').textContent = data.investment;
-            
-            // Update achievements list
-            const achievementsContainer = document.getElementById('portfolioModalAchievements');
-            achievementsContainer.innerHTML = data.achievements.map(achievement => 
-                `<li class="flex items-center text-gray-700"><i class="fas fa-trophy text-yellow-500 mr-3"></i>${achievement}</li>`
+
+            document.getElementById('portfolioModalAchievements').innerHTML = data.achievements.map(a =>
+                `<li class="flex items-center text-gray-700"><i class="fas fa-trophy text-amber-500 mr-3"></i>${a}</li>`
             ).join('');
-            
-            // Update technologies list
-            const technologiesContainer = document.getElementById('portfolioModalTechnologies');
-            technologiesContainer.innerHTML = data.technologies.map(tech => 
-                `<li class="flex items-center text-gray-700"><i class="fas fa-code text-purple-500 mr-3"></i>${tech}</li>`
+            document.getElementById('portfolioModalTechnologies').innerHTML = data.technologies.map(t =>
+                `<li class="flex items-center text-gray-700"><i class="fas fa-code text-purple-500 mr-3"></i>${t}</li>`
             ).join('');
-            
-            // Update impact list
-            const impactContainer = document.getElementById('portfolioModalImpact');
-            impactContainer.innerHTML = data.impact.map(impact => 
-                `<li class="flex items-center text-gray-700"><i class="fas fa-chart-bar text-green-500 mr-3"></i>${impact}</li>`
+            document.getElementById('portfolioModalImpact').innerHTML = data.impact.map(i =>
+                `<li class="flex items-center text-gray-700"><i class="fas fa-chart-bar text-green-500 mr-3"></i>${i}</li>`
             ).join('');
-            
-            // Update implementation list
-            const implementationContainer = document.getElementById('portfolioModalImplementation');
-            implementationContainer.innerHTML = data.implementation.map(impl => 
-                `<li class="flex items-center text-gray-700"><i class="fas fa-cogs text-orange-500 mr-3"></i>${impl}</li>`
+            document.getElementById('portfolioModalImplementation').innerHTML = data.implementation.map(i =>
+                `<li class="flex items-center text-gray-700"><i class="fas fa-cogs text-rose-500 mr-3"></i>${i}</li>`
             ).join('');
-            
-            // Show modal with animation
+
             const modal = document.getElementById('portfolioModal');
             const modalContent = document.getElementById('portfolioModalContent');
-            
             modal.classList.remove('hidden');
-            
-            // Animate modal in
-            gsap.to(modalContent, {
-                duration: 0.3,
-                scale: 1,
-                opacity: 1,
-                ease: "back.out(1.7)"
+            requestAnimationFrame(() => {
+                modalContent.style.transform = 'scale(1)';
+                modalContent.style.opacity = '1';
             });
         }
-        
-        // Close modal functionality
+
         function closePortfolioModal() {
             const modal = document.getElementById('portfolioModal');
             const modalContent = document.getElementById('portfolioModalContent');
-            
-            gsap.to(modalContent, {
-                duration: 0.2,
-                scale: 0.95,
-                opacity: 0,
-                ease: "power2.in",
-                onComplete: () => {
-                    modal.classList.add('hidden');
-                }
-            });
+            modalContent.style.transform = 'scale(0.95)';
+            modalContent.style.opacity = '0';
+            setTimeout(() => { modal.classList.add('hidden'); }, 200);
         }
-        
-        // Scroll to CTA function
-        function scrollToCTA() {
-            document.getElementById('cta-section').scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-            closePortfolioModal();
-        }
-        
-        // Modal event listeners
+
         document.getElementById('closePortfolioModal').addEventListener('click', closePortfolioModal);
         document.getElementById('portfolioModalOverlay').addEventListener('click', closePortfolioModal);
-        
-        // Close modal on Escape key
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                closePortfolioModal();
-            }
-        });
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closePortfolioModal(); });
 
-        // Enhanced portfolio card animations
-        gsap.from(".portfolio-card", {
-            duration: 0.6,
-            y: 40,
-            opacity: 0,
-            stagger: 0.15,
-            ease: "power2.out",
-            scrollTrigger: {
-                trigger: ".portfolio-card",
-                start: "top 85%"
-            }
-        });
-
-        // Modern Mobile Menu Toggle Functions
+        // Mobile Menu
         function openModernMenu() {
             const menu = document.getElementById('modernMobileMenu');
             const backdrop = document.getElementById('modernBackdrop');
             const sidebar = document.getElementById('modernSidebar');
             const btn = document.getElementById('modernMobileMenuBtn');
             const lines = btn.querySelectorAll('.hamburger-line');
-            
             menu.classList.remove('pointer-events-none');
             backdrop.classList.add('bg-black/50', 'backdrop-blur-sm', 'pointer-events-auto');
             sidebar.classList.remove('translate-x-full');
-            
-            // Animate hamburger to X
             lines[0].style.transform = 'rotate(45deg) translate(6px, 6px)';
             lines[1].style.opacity = '0';
             lines[2].style.transform = 'rotate(-45deg) translate(6px, -6px)';
         }
-
         function closeModernMenu() {
             const menu = document.getElementById('modernMobileMenu');
             const backdrop = document.getElementById('modernBackdrop');
             const sidebar = document.getElementById('modernSidebar');
             const btn = document.getElementById('modernMobileMenuBtn');
             const lines = btn.querySelectorAll('.hamburger-line');
-            
             backdrop.classList.remove('bg-black/50', 'backdrop-blur-sm', 'pointer-events-auto');
             sidebar.classList.add('translate-x-full');
-            
-            // Reset hamburger lines
-            lines.forEach(line => {
-                line.style.transform = 'none';
-                line.style.opacity = '1';
-            });
-            
-            setTimeout(() => {
-                menu.classList.add('pointer-events-none');
-            }, 500);
+            lines.forEach(line => { line.style.transform = 'none'; line.style.opacity = '1'; });
+            setTimeout(() => { menu.classList.add('pointer-events-none'); }, 500);
         }
-
-        // Event Listeners for Modern Menu
         document.addEventListener('DOMContentLoaded', function() {
             const menuBtn = document.getElementById('modernMobileMenuBtn');
             const closeBtn = document.getElementById('modernCloseBtn');
             const backdrop = document.getElementById('modernBackdrop');
             const navLinks = document.querySelectorAll('#modernSidebar nav a');
-            
-            if (menuBtn) {
-                menuBtn.addEventListener('click', openModernMenu);
-            }
-            
-            if (closeBtn) {
-                closeBtn.addEventListener('click', closeModernMenu);
-            }
-            
-            if (backdrop) {
-                backdrop.addEventListener('click', closeModernMenu);
-            }
-            
-            // Close menu when navigation link is clicked
-            navLinks.forEach(link => {
-                link.addEventListener('click', closeModernMenu);
-            });
-            
-            // Close menu on Escape key
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape') {
-                    closeModernMenu();
-                }
-            });
+            if (menuBtn) menuBtn.addEventListener('click', openModernMenu);
+            if (closeBtn) closeBtn.addEventListener('click', closeModernMenu);
+            if (backdrop) backdrop.addEventListener('click', closeModernMenu);
+            navLinks.forEach(link => link.addEventListener('click', closeModernMenu));
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModernMenu(); });
         });
     </script>
 </body>

@@ -35,13 +35,13 @@ html {
     --section-bg-gradient: linear-gradient(120deg, #fff 80%, #f8f8f8 100%);
     --focus-outline: 0 0 0 3px rgba(193,18,31,0.18);
     --pure-white: #ffffff; /* Added explicit white */
-    /* Glassmorphism Variables */
-    --glass-bg: rgba(255, 255, 255, 0.05);
-    --glass-bg-hover: rgba(255, 255, 255, 0.1);
-    --glass-border: 1px solid rgba(255, 255, 255, 0.18);
-    --glass-border-hover: 1px solid rgba(255, 255, 255, 0.25);
-    --glass-blur: blur(12px) saturate(180%);
-    --glass-radius: 12px;
+    /* Sharp Design Variables */
+    --glass-bg: rgba(255, 255, 255, 0.98);
+    --glass-bg-hover: rgba(255, 255, 255, 1);
+    --glass-border: 1px solid #e5e7eb;
+    --glass-border-hover: 1px solid #d1d5db;
+    --glass-blur: blur(8px);
+    --glass-radius: 0.25rem;
 }
 
 /* Dark Theme Colors */
@@ -79,18 +79,16 @@ html {
 }
 
 body {
-    /* Removed gradient background */
-    /* background: linear-gradient(to bottom, var(--maroon), #000000); */
-    /* background-image: url('background-ribbon.jpg'); */ /* <-- Commented out image */
-    background-color: #000000; /* Restore fallback color */
-    background-size: cover; /* Restore */
-    background-position: center center; /* Restore */
-    background-repeat: no-repeat; /* Restore */
-    background-attachment: fixed; /* Restore */
-    color: var(--text-color); /* Keep existing text color variable */
+    /* Light theme background */
+    background-color: #f8fafc; /* Light gray background */
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #18181b; /* Dark text for light theme */
     line-height: 1.6;
-    min-height: 100vh; /* Ensure gradient covers full viewport height */
-    transition: background-color 0.3s ease, color 0.3s ease; /* Keep color transition */
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Theme Toggle Button -- REMOVED */
@@ -356,7 +354,7 @@ header {
     padding: 0.8rem 1.5rem;
     background-color: rgba(255, 255, 255, 0.15); /* Slightly more opaque background */
     border: 1px solid rgba(255, 255, 255, 0.2); /* Subtle border */
-    border-radius: 8px;
+    border-radius: var(--glass-radius);
     backdrop-filter: blur(5px);
     transition: transform 0.3s ease;
 }
@@ -371,7 +369,7 @@ header {
     background: linear-gradient(135deg, var(--primary-red) 0%, var(--accent-red) 100%);
     color: #fff !important;
     padding: 1rem 2.2rem; /* Slightly increased padding */
-    border-radius: 8px; /* Less rounded corners */
+    border-radius: var(--glass-radius); /* Less rounded corners */
     text-decoration: none;
     font-weight: 600; /* Slightly less bold */
     letter-spacing: 0.03em;
@@ -817,7 +815,7 @@ header {
     padding: 2rem 1.5rem; /* Increased padding slightly */
     text-align: center;
     border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border */
-    border-radius: 8px;
+    border-radius: var(--glass-radius);
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     position: relative; /* Needed for icon positioning */
     overflow: hidden; /* Keep elements contained */
@@ -1112,7 +1110,7 @@ header {
 .contact-form {
     background-color: var(--light-gray); /* Light gray form background */
     padding: 3rem;
-    border-radius: 12px;
+    border-radius: var(--glass-radius);
     height: 100%; /* Fill grid cell height */
     display: flex;
     flex-direction: column;
@@ -1159,7 +1157,7 @@ header {
     width: 100%;
     padding: 0.8rem 1rem;
     border: 1.5px solid var(--border-color);
-    border-radius: 6px;
+    border-radius: var(--glass-radius);
     background-color: var(--card-bg);
     color: var(--text-color);
     transition: border-color 0.3s, background 0.3s, color 0.3s;
@@ -1200,7 +1198,7 @@ header {
     background: linear-gradient(90deg, var(--primary-red) 60%, var(--accent-red) 100%);
     color: #fff !important;
     padding: 1rem 2.5rem;
-    border-radius: 50px;
+    border-radius: var(--glass-radius);
     border: none;
     cursor: pointer;
     font-size: 1rem;
@@ -1876,7 +1874,7 @@ h1, h2, h3, h4, h5, h6 {
 .bar-wrapper {
     height: 12px; /* Height of the bar track */
     background-color: rgba(0, 0, 0, 0.08); /* Light track color */
-    border-radius: 6px;
+    border-radius: var(--glass-radius);
     overflow: hidden;
     position: relative;
 }
@@ -1888,7 +1886,7 @@ h1, h2, h3, h4, h5, h6 {
 .bar {
     height: 100%;
     background: linear-gradient(90deg, var(--primary-red) 60%, var(--accent-red) 100%);
-    border-radius: 6px;
+    border-radius: var(--glass-radius);
     width: 0; /* Initial width */
     transition: width 1.5s cubic-bezier(0.65, 0, 0.35, 1); /* Animation */
     position: absolute;
@@ -2897,7 +2895,7 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--text-color);
     text-decoration: none;
     padding: 0.8rem 1rem;
-    border-radius: 8px;
+    border-radius: var(--glass-radius);
     transition: all 0.3s ease;
 }
 
@@ -3006,7 +3004,7 @@ h1, h2, h3, h4, h5, h6 {
     width: 100%;
     padding: 12px 15px;
     border: 1px solid var(--border-color);
-    border-radius: 8px;
+    border-radius: var(--glass-radius);
     background-color: var(--input-bg);
     color: var(--text-color);
     font-size: 1rem;
@@ -3063,7 +3061,7 @@ h1, h2, h3, h4, h5, h6 {
 .solution-card {
     background-color: #1a1a1a !important;
     border: 1px solid #333333;
-    border-radius: 15px;
+    border-radius: var(--glass-radius);
     padding: 2rem;
     transition: all 0.3s ease;
     color: #ffffff !important;
@@ -3148,7 +3146,7 @@ h1, h2, h3, h4, h5, h6 {
     padding: 1rem 2rem;
     background-color: #ff4b5c !important;
     color: #ffffff !important;
-    border-radius: 50px;
+    border-radius: var(--glass-radius);
     text-decoration: none;
     transition: all 0.3s ease;
     font-weight: 600;
@@ -3236,7 +3234,7 @@ h1, h2, h3, h4, h5, h6 {
     align-items: center;
     gap: 0.75rem;
     padding: 0.75rem;
-    border-radius: 8px;
+    border-radius: var(--glass-radius);
     transition: var(--transition);
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
